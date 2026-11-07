@@ -2040,8 +2040,8 @@ body.show-sidebar #wrapper a:not(.btn):not(.label):not(.badge):not(.dropdown-tog
     border-radius: 10px;
     overflow: hidden;
     flex-shrink: 0;
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    background: #0b0d14;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    background: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;

@@ -18,8 +18,7 @@
                     </div>
                     <div id="search_results">
                     </div>
-                    <ul class="dropdown-menu search-results animated fadeIn search-history" id="search-history">
-                    </ul>
+                    <!-- Search history disabled -->
 
                 </div>
                 <ul class="nav navbar-nav visible-md visible-lg">

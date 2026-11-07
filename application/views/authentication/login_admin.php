@@ -60,7 +60,7 @@
                             <polyline points="22,6 12,13 2,6"></polyline>
                         </svg>
                     </span>
-                    <input type="email" id="email" name="email" class="auth-input" placeholder="admin@admin.com" autofocus="1" required>
+                    <input type="email" id="email" name="email" class="auth-input" placeholder="Enter Email" autofocus="1" required>
                 </div>
             </div>
 
