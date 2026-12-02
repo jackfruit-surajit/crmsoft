@@ -2237,3 +2237,23 @@ body.show-sidebar #wrapper a:not(.btn):not(.label):not(.badge):not(.dropdown-tog
     display: inline-flex;
     align-items: center;
 }
+
+/* --------------------------------------------------------------------------
+   13. DISABLE TOPBAR SEARCH HISTORY
+   -------------------------------------------------------------------------- */
+#top_search #search-history,
+#search-history,
+.search-history,
+ul.search-history,
+.search-results.search-history {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    overflow: hidden !important;
+}

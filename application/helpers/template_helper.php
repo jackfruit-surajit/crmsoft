@@ -310,16 +310,41 @@ function get_company_logo($uri = '', $href_class = '', $type = '')
 
     $logoURL = hooks()->apply_filters('logo_href', $logoURL);
 
-    if ($company_logo != '') {
+    // Fallback: If DB option is empty on server, check if logo files exist on disk
+    if (empty($company_logo)) {
+        if ($type == 'dark' && file_exists(FCPATH . 'uploads/company/logo-dark.png')) {
+            $company_logo = 'logo-dark.png';
+        } elseif (file_exists(FCPATH . 'uploads/company/logo.png')) {
+            $company_logo = 'logo.png';
+        } elseif (file_exists(FCPATH . 'uploads/company/logo-dark.png')) {
+            $company_logo = 'logo-dark.png';
+        }
+    }
+
+    if (!empty($company_logo)) {
+        $logo_src = base_url('uploads/company/' . $company_logo);
+
+        // cPanel Live Server Protection:
+        // If loaded on live domain/cPanel but base_url still points to localhost, fix dynamically
+        if (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] !== 'localhost' && $_SERVER['HTTP_HOST'] !== '127.0.0.1') {
+            if (strpos($logo_src, 'localhost') !== false) {
+                $is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+                    || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443)
+                    || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
+                $protocol = $is_https ? 'https://' : 'http://';
+                $script_dir = str_replace(basename($_SERVER['SCRIPT_NAME']), '', $_SERVER['SCRIPT_NAME']);
+                $logo_src = $protocol . $_SERVER['HTTP_HOST'] . rtrim($script_dir, '/') . '/uploads/company/' . $company_logo;
+            }
+        }
+
         $logo = '<a href="' . $logoURL . '" class="logo img-responsive' . ($href_class != '' ? ' ' . $href_class : '') . '">
-        <img src="' . base_url('uploads/company/' . $company_logo) . '?v=' . (file_exists(FCPATH . 'uploads/company/' . $company_logo) ? filemtime(FCPATH . 'uploads/company/' . $company_logo) : '1') . '" class="img-responsive" alt="' . e($company_name) . '">
+        <img src="' . $logo_src . '" class="img-responsive" alt="' . e($company_name) . '">
         </a>';
     } elseif ($company_name != '') {
         $logo = '<a href="' . $logoURL . '" class="' . $href_class . ' logo logo-text">' . e($company_name) . '</a>';
     } else {
         $logo = '';
     }
-
 
     $logo = hooks()->apply_filters('company_logo', $logo);
 
@@ -333,7 +358,8 @@ function get_company_logo($uri = '', $href_class = '', $type = '')
  */
 function get_dark_company_logo($uri = '', $href_class = '')
 {
-    if (get_option('company_logo_dark') == '') {
+    $dark_logo = get_option('company_logo_dark');
+    if ($dark_logo == '' && !file_exists(FCPATH . 'uploads/company/logo-dark.png')) {
         return get_company_logo($uri, $href_class);
     }
 
