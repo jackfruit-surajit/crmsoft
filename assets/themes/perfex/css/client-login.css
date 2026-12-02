@@ -1,0 +1,587 @@
+/* ==========================================================================
+   BEETRX Client Portal - Colorful & Premium Login UI
+   Scoped strictly to body.customers_login so other theme pages are untouched.
+   ========================================================================== */
+
+body.customers_login {
+    background: linear-gradient(135deg, #090c1a 0%, #13112b 48%, #0a1426 100%) !important;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+    color: #f1f5f9;
+}
+
+/* Subtle dot-matrix grid overlay */
+body.customers_login::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Wrapper & Content layout */
+body.customers_login #wrapper {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: transparent !important;
+    position: relative;
+    z-index: 2;
+    padding-bottom: 24px;
+}
+
+body.customers_login #content {
+    background: transparent !important;
+    padding-top: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Ambient Colorful Glowing Orbs
+   -------------------------------------------------------------------------- */
+.client-ambient-glow {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    filter: blur(80px);
+    animation: clientOrbFloat 14s ease-in-out infinite alternate;
+}
+
+.client-glow-indigo {
+    width: 480px;
+    height: 480px;
+    top: -120px;
+    left: -100px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.36) 0%, rgba(168, 85, 247, 0.16) 45%, transparent 72%);
+}
+
+.client-glow-amber {
+    width: 420px;
+    height: 420px;
+    top: -60px;
+    right: -90px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(236, 72, 153, 0.14) 50%, transparent 72%);
+    animation-delay: -4s;
+}
+
+.client-glow-pink {
+    width: 520px;
+    height: 520px;
+    bottom: -140px;
+    right: -100px;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.30) 0%, rgba(139, 92, 246, 0.14) 48%, transparent 72%);
+    animation-delay: -7s;
+}
+
+.client-glow-cyan {
+    width: 440px;
+    height: 440px;
+    bottom: -100px;
+    left: -80px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.26) 0%, rgba(16, 185, 129, 0.12) 50%, transparent 72%);
+    animation-delay: -10s;
+}
+
+@keyframes clientOrbFloat {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    100% {
+        transform: translate(22px, -18px) scale(1.06);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Top Navbar Styling (Glassmorphism)
+   -------------------------------------------------------------------------- */
+body.customers_login nav.navbar.navbar-default.header {
+    background: rgba(10, 14, 28, 0.72) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    position: relative;
+    z-index: 20;
+    margin-bottom: 0;
+}
+
+body.customers_login nav.navbar .navbar-brand.logo img {
+    max-height: 40px !important;
+    width: auto !important;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+}
+
+body.customers_login nav.navbar .navbar-nav > li > a {
+    color: #cbd5e1 !important;
+    font-weight: 500;
+    font-size: 13.5px;
+    border-radius: 10px;
+    margin: 10px 4px;
+    padding: 8px 14px !important;
+    transition: all 0.25s ease;
+}
+
+body.customers_login nav.navbar .navbar-nav > li > a:hover,
+body.customers_login nav.navbar .navbar-nav > li.active > a {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(236, 72, 153, 0.24)) !important;
+    box-shadow: 0 0 14px rgba(99, 102, 241, 0.25);
+}
+
+body.customers_login nav.navbar .navbar-toggle {
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+}
+
+body.customers_login nav.navbar .navbar-toggle .icon-bar {
+    background-color: #f8fafc !important;
+}
+
+body.customers_login nav.navbar .navbar-collapse {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Main Login Card
+   -------------------------------------------------------------------------- */
+.client-auth-wrapper {
+    width: 100%;
+    max-width: 470px;
+    margin: 22px auto 28px auto;
+    padding: 0 12px;
+    position: relative;
+    z-index: 10;
+}
+
+.client-auth-card {
+    position: relative;
+    background: rgba(16, 21, 42, 0.84) !important;
+    backdrop-filter: blur(28px) !important;
+    -webkit-backdrop-filter: blur(28px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 24px !important;
+    box-shadow:
+        0 28px 65px -12px rgba(0, 0, 0, 0.85),
+        0 0 42px rgba(99, 102, 241, 0.16),
+        0 0 28px rgba(236, 72, 153, 0.10) !important;
+    padding: 36px 34px 30px 34px !important;
+    overflow: hidden;
+}
+
+/* Colorful Rainbow Aurora Top Accent */
+.client-auth-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #f59e0b 0%, #ec4899 28%, #8b5cf6 56%, #06b6d4 82%, #10b981 100%);
+    box-shadow: 0 0 18px rgba(236, 72, 153, 0.55);
+}
+
+/* Card Logo */
+.client-auth-logo {
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.client-auth-logo img {
+    max-height: 50px !important;
+    width: auto !important;
+    object-fit: contain;
+    margin: 0 auto;
+    display: block;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.55));
+}
+
+/* Colorful Pill Badge */
+.client-portal-badge-wrap {
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.client-portal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 15px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.25px;
+    text-transform: uppercase;
+    color: #f8fafc;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.30), rgba(236, 72, 153, 0.28));
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    box-shadow: 0 2px 12px rgba(139, 92, 246, 0.25);
+}
+
+.client-portal-badge svg {
+    color: #38bdf8;
+    flex-shrink: 0;
+}
+
+/* Headings */
+.client-auth-title {
+    margin: 0 0 8px 0 !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    text-align: center;
+    background: linear-gradient(90deg, #ffffff 0%, #e0e7ff 55%, #fbcfe8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.client-auth-subtitle {
+    margin: 0 0 24px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #94a3b8;
+    text-align: center;
+}
+
+/* Labels */
+.client-auth-card .form-group {
+    margin-bottom: 18px;
+}
+
+.client-auth-card label.control-label,
+.client-auth-card .client-auth-label {
+    display: block;
+    color: #cbd5e1 !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px;
+    margin-bottom: 7px !important;
+}
+
+/* Input Wrapper with Icons */
+.client-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.client-input-icon {
+    position: absolute;
+    left: 14px;
+    color: #818cf8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: color 0.25s ease;
+    z-index: 3;
+}
+
+.client-auth-input {
+    width: 100% !important;
+    height: 46px !important;
+    padding: 10px 44px 10px 42px !important;
+    background: rgba(255, 255, 255, 0.055) !important;
+    border: 1px solid rgba(255, 255, 255, 0.13) !important;
+    border-radius: 12px !important;
+    color: #f8fafc !important;
+    font-size: 14px !important;
+    box-shadow: none !important;
+    transition: all 0.25s ease !important;
+}
+
+.client-auth-input::placeholder {
+    color: #64748b !important;
+}
+
+.client-auth-input:focus {
+    background: rgba(255, 255, 255, 0.09) !important;
+    border-color: #a855f7 !important;
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22), 0 0 18px rgba(236, 72, 153, 0.16) !important;
+    outline: none !important;
+}
+
+.client-input-wrap:focus-within .client-input-icon {
+    color: #f472b6;
+}
+
+/* Password Eye Toggle */
+.client-toggle-pwd {
+    position: absolute;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    padding: 6px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, background 0.2s ease;
+    z-index: 3;
+}
+
+.client-toggle-pwd:hover {
+    color: #38bdf8;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* Language Bootstrap-Select Styling */
+.client-auth-card .bootstrap-select > .dropdown-toggle {
+    height: 44px !important;
+    background: rgba(255, 255, 255, 0.055) !important;
+    border: 1px solid rgba(255, 255, 255, 0.13) !important;
+    border-radius: 12px !important;
+    color: #f8fafc !important;
+    padding: 10px 14px !important;
+    box-shadow: none !important;
+}
+
+.client-auth-card .bootstrap-select > .dropdown-toggle:hover,
+.client-auth-card .bootstrap-select > .dropdown-toggle:focus {
+    background: rgba(255, 255, 255, 0.09) !important;
+    border-color: #06b6d4 !important;
+    outline: none !important;
+}
+
+.client-auth-card .bootstrap-select .filter-option-inner-inner {
+    color: #f8fafc !important;
+}
+
+.client-auth-card .bootstrap-select .bs-caret .caret {
+    color: #94a3b8 !important;
+}
+
+.client-auth-card .bootstrap-select .dropdown-menu {
+    background: #141932 !important;
+    border: 1px solid rgba(168, 85, 247, 0.35) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7) !important;
+    padding: 6px !important;
+}
+
+.client-auth-card .bootstrap-select .dropdown-menu li a {
+    color: #e2e8f0 !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+}
+
+.client-auth-card .bootstrap-select .dropdown-menu li a:hover,
+.client-auth-card .bootstrap-select .dropdown-menu li.selected a {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(236, 72, 153, 0.30)) !important;
+    color: #ffffff !important;
+}
+
+.client-auth-card .bootstrap-select .bs-searchbox input {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+}
+
+/* Remember Me & TLS Row */
+.client-options-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4px 0 22px 0;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.client-auth-card .checkbox {
+    margin: 0 !important;
+    padding-left: 24px !important;
+}
+
+.client-auth-card .checkbox label {
+    color: #cbd5e1 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+}
+
+.client-auth-card .checkbox label::before {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(168, 85, 247, 0.5) !important;
+    border-radius: 5px !important;
+}
+
+.client-auth-card .checkbox input[type="checkbox"]:checked + label::before {
+    background: linear-gradient(135deg, #6366f1, #ec4899) !important;
+    border-color: transparent !important;
+}
+
+.client-tls-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    padding: 3px 10px;
+    border-radius: 9999px;
+}
+
+/* Colorful Gradient Submit Button */
+.client-auth-submit-btn {
+    width: 100%;
+    height: 48px;
+    border: none !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%) !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(168, 85, 247, 0.38), 0 4px 12px rgba(236, 72, 153, 0.25) !important;
+    transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease !important;
+}
+
+.client-auth-submit-btn:hover,
+.client-auth-submit-btn:focus {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 14px 32px rgba(168, 85, 247, 0.52), 0 6px 18px rgba(236, 72, 153, 0.35) !important;
+    color: #ffffff !important;
+    outline: none !important;
+}
+
+.client-auth-submit-btn:active {
+    transform: translateY(0);
+}
+
+/* Register Button (when enabled) */
+.client-auth-register-btn {
+    width: 100%;
+    height: 44px;
+    margin-top: 10px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.16)) !important;
+    border: 1px solid rgba(16, 185, 129, 0.45) !important;
+    color: #6ee7b7 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.25s ease !important;
+    text-decoration: none !important;
+}
+
+.client-auth-register-btn:hover,
+.client-auth-register-btn:focus {
+    background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%) !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35) !important;
+}
+
+/* Forgot Password Link */
+.client-fp-wrap {
+    margin-top: 18px;
+    text-align: center;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.client-fp-link {
+    color: #38bdf8 !important;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none !important;
+    transition: color 0.2s ease;
+}
+
+.client-fp-link:hover {
+    color: #fbbf24 !important;
+    text-decoration: underline !important;
+}
+
+/* Validation / Alerts inside card */
+.client-auth-card .text-danger,
+.client-auth-card p.text-danger {
+    color: #fda4af !important;
+    font-size: 12.5px;
+    margin-top: 5px;
+}
+
+body.customers_login .alert-danger {
+    background: rgba(225, 29, 72, 0.18) !important;
+    border: 1px solid rgba(244, 63, 94, 0.45) !important;
+    color: #fecdd3 !important;
+    border-radius: 12px !important;
+}
+
+body.customers_login .alert-success {
+    background: rgba(16, 185, 129, 0.18) !important;
+    border: 1px solid rgba(16, 185, 129, 0.45) !important;
+    color: #a7f3d0 !important;
+    border-radius: 12px !important;
+}
+
+/* Footer Security Note */
+.client-auth-security-note {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.client-ssl-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.client-ssl-pill svg {
+    color: #fbbf24;
+}
+
+/* Theme Footer Override on Login Page */
+body.customers_login footer.footer {
+    background: rgba(10, 14, 28, 0.65) !important;
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #94a3b8 !important;
+    position: relative;
+    z-index: 10;
+    margin-top: auto;
+}
+
+body.customers_login footer.footer a {
+    color: #38bdf8 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 575px) {
+    .client-auth-card {
+        padding: 28px 22px 24px 22px !important;
+        border-radius: 20px !important;
+    }
+    .client-auth-title {
+        font-size: 21px !important;
+    }
+}
