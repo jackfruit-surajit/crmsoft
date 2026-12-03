@@ -19,6 +19,8 @@
     <link rel="apple-touch-icon" href="<?php echo base_url('assets/images/icons/apple-touch-icon.png'); ?>">
     <link rel="apple-touch-icon" sizes="152x152" href="<?php echo base_url('assets/images/icons/icon-152x152.png'); ?>">
     <link rel="apple-touch-icon" sizes="192x192" href="<?php echo base_url('assets/images/icons/icon-192x192.png'); ?>">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo base_url('uploads/company/favicon.png'); ?>?v=<?php echo (file_exists(FCPATH . 'uploads/company/favicon.png') ? filemtime(FCPATH . 'uploads/company/favicon.png') : '1'); ?>">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo base_url('uploads/company/favicon.png'); ?>?v=<?php echo (file_exists(FCPATH . 'uploads/company/favicon.png') ? filemtime(FCPATH . 'uploads/company/favicon.png') : '1'); ?>">
     <script src="<?php echo base_url('assets/js/pwa-install.js'); ?>" defer></script>
     <?php echo app_compile_css('admin-auth'); ?>
     <link rel="stylesheet" type="text/css" id="fontawesome-css" href="<?php echo base_url('assets/plugins/font-awesome/css/fontawesome.min.css'); ?>">

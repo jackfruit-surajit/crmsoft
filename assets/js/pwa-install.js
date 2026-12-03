@@ -74,18 +74,8 @@
         showToast('BEETRX CRM App installed successfully!');
     });
 
-    // Helper: Show install buttons across desktop & mobile headers
-    function showInstallButtons() {
-        var desktopNav = document.getElementById('pwa-install-nav');
-        if (desktopNav) desktopNav.style.display = 'inline-block';
-
-        var mobileIcon = document.getElementById('pwa-install-mobile-icon');
-        if (mobileIcon) mobileIcon.style.display = 'inline-block';
-
-        var mobileMenu = document.getElementById('pwa-install-mobile-menu');
-        if (mobileMenu) mobileMenu.style.display = 'block';
-
-        // Bind click events to triggers
+    // Helper: Bind click events to all install triggers
+    function bindInstallTriggers() {
         var triggers = document.querySelectorAll('.btn-install-pwa-trigger');
         triggers.forEach(function (btn) {
             btn.removeEventListener('click', triggerInstallFlow);
@@ -93,9 +83,35 @@
         });
     }
 
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindInstallTriggers);
+    } else {
+        bindInstallTriggers();
+    }
+
+    // Helper: Show install buttons across desktop & mobile headers
+    function showInstallButtons() {
+        var desktopNav = document.getElementById('pwa-install-nav');
+        if (desktopNav) desktopNav.style.display = 'inline-block';
+
+        var clientNav = document.getElementById('client-pwa-install-nav');
+        if (clientNav) clientNav.style.display = 'inline-block';
+
+        var mobileIcon = document.getElementById('pwa-install-mobile-icon');
+        if (mobileIcon) mobileIcon.style.display = 'inline-block';
+
+        var mobileMenu = document.getElementById('pwa-install-mobile-menu');
+        if (mobileMenu) mobileMenu.style.display = 'block';
+
+        bindInstallTriggers();
+    }
+
     function hideInstallButtons() {
         var desktopNav = document.getElementById('pwa-install-nav');
         if (desktopNav) desktopNav.style.display = 'none';
+
+        var clientNav = document.getElementById('client-pwa-install-nav');
+        if (clientNav) clientNav.style.display = 'none';
 
         var mobileIcon = document.getElementById('pwa-install-mobile-icon');
         if (mobileIcon) mobileIcon.style.display = 'none';

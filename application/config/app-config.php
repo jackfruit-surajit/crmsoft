@@ -17,6 +17,8 @@ defined('BASEPATH') or exit('No direct script access allowed');
 * environments.
 *
 */
+
+
 if (!defined('APP_BASE_URL')) {
     if (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] !== 'localhost' && $_SERVER['HTTP_HOST'] !== '127.0.0.1') {
         $is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
@@ -27,9 +29,10 @@ if (!defined('APP_BASE_URL')) {
         $script_dir = str_replace(basename($_SERVER['SCRIPT_NAME']), '', $_SERVER['SCRIPT_NAME']);
         define('APP_BASE_URL', $protocol . $_SERVER['HTTP_HOST'] . rtrim($script_dir, '/') . '/');
     } else {
-        define('APP_BASE_URL', 'http://localhost/crmsoft/');
+        define('APP_BASE_URL', 'https://system.beetrx.com/');
     }
 }
+
 
 /*
 * --------------------------------------------------------------------------
@@ -55,17 +58,17 @@ define('APP_DB_HOSTNAME', 'localhost');
 /**
  * The username used to connect to the database
  */
-define('APP_DB_USERNAME', 'root');
+define('APP_DB_USERNAME', 'systembeetrx_systembeetrx');
 
 /**
  * The password used to connect to the database
  */
-define('APP_DB_PASSWORD', '');
+define('APP_DB_PASSWORD', 'u.so$I*qrO+TBSyg');
 
 /**
  * The name of the database you want to connect to
  */
-define('APP_DB_NAME', 'crmsoft');
+define('APP_DB_NAME', 'systembeetrx_crm');
 
 /**
  * @since  2.3.0

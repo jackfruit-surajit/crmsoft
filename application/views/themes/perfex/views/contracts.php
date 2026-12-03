@@ -1,6 +1,6 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
-<h3 class="tw-mt-0 tw-font-semibold tw-text-lg tw-text-neutral-700 contracts-summary-heading">
+<h3 class="tw-mt-0 tw-font-semibold tw-text-lg tw-text-white-700 contracts-summary-heading">
     <?php echo _l('contract_summary_by_type'); ?>
 </h3>
 

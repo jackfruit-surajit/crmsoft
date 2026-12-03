@@ -118,6 +118,14 @@
                 </li>
                 <?php } ?>
                 <?php hooks()->do_action('customers_navigation_after_profile'); ?>
+                <li class="customers-nav-item-pwa-install" id="client-pwa-install-nav">
+                    <a href="#" class="btn-install-pwa-trigger client-pwa-nav-link" title="Install BEETRX Web App">
+                        <span class="client-pwa-pill">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Install App</span>
+                        </span>
+                    </a>
+                </li>
             </ul>
         </div>
         <!-- /.navbar-collapse -->

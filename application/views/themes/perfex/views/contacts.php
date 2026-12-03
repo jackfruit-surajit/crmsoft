@@ -1,6 +1,6 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 <div class="tw-flex tw-justify-between tw-items-end tw-mb-3">
-    <h4 class="tw-my-0 tw-font-semibold tw-text-lg tw-text-neutral-700 section-heading section-heading-contacts">
+    <h4 class="tw-my-0 tw-font-semibold tw-text-lg tw-text-white-700 section-heading section-heading-contacts">
         <?php echo _l('clients_my_contacts'); ?>
     </h4>
     <a href="<?php echo site_url('contacts/contact'); ?>" class="btn btn-primary">

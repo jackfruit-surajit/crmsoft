@@ -124,7 +124,7 @@ function add_favicon_link_asset($group = 'admin')
     if ($favIcon != '') {
         get_instance()->app_css->add('favicon', [
         'path'       => 'uploads/company/' . $favIcon,
-        'version'    => false,
+        'version'    => true,
         'attributes' => [
             'rel'  => 'shortcut icon',
             'type' => false,
@@ -132,9 +132,9 @@ function add_favicon_link_asset($group = 'admin')
         ], $group);
         get_instance()->app_css->add('favicon-apple-touch-icon', [
         'path'       => 'uploads/company/' . $favIcon,
-        'version'    => false,
+        'version'    => true,
         'attributes' => [
-            'rel'  => 'apple-touch-icon”',
+            'rel'  => 'apple-touch-icon',
             'type' => false,
         ],
         ], $group);

@@ -1,6 +1,6 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
-<h4 class="tw-mt-0 tw-font-semibold tw-text-lg tw-text-neutral-700 tickets-summary-heading">
+<h4 class="tw-mt-0 tw-font-semibold tw-text-lg tw-text-white-700 tickets-summary-heading">
     <?php echo _l('projects_summary'); ?>
 </h4>
 
@@ -8,7 +8,7 @@
     <?php get_template_part('projects/project_summary'); ?>
 </div>
 
-<h4 class="tw-mt-0 tw-mb-3 tw-font-semibold tw-text-lg tw-text-neutral-700 section-heading section-heading-projects">
+<h4 class="tw-mt-0 tw-mb-3 tw-font-semibold tw-text-lg tw-text-white-700 section-heading section-heading-projects">
     <?php echo _l('clients_my_projects'); ?>
 </h4>
 

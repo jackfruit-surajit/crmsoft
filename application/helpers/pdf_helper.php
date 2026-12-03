@@ -62,6 +62,7 @@ function pdf_logo_url()
     }
 
     $logoImage = '';
+    $logoUrl = FCPATH . 'uploads/company/BeeTRX_.png';
 
     if ($logoUrl != '') {
         $logoImage = '<img width="' . $width . 'px" src="' . $logoUrl . '">';

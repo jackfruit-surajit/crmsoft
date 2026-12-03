@@ -1,6 +1,6 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
-<h4 class="tw-mt-0 tw-font-semibold tw-text-lg tw-text-neutral-700 section-heading section-heading-invoices">
+<h4 class="tw-mt-0 tw-font-semibold tw-text-lg tw-text-white-700 section-heading section-heading-invoices">
     <?php echo _l('clients_my_invoices'); ?>
     <?php if (has_contact_permission('invoices')) { ?>
     <span class="tw-text-sm">

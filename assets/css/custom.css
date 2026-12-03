@@ -108,19 +108,48 @@
     box-shadow: 3px 0 15px rgba(0, 0, 0, 0.35) !important;
 }
 
-/* Logo container in sidebar */
-#side-menu > li:first-child,
+/* Logo container in sidebar - Full Area & Prominent */
+#side-menu > li:first-child {
+    background: #0a0b0f !important;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25) !important;
+    padding: 0 !important;
+}
 .sidebar #logo {
     background: #0a0b0f !important;
     border-bottom: 1px solid rgba(212, 175, 55, 0.25) !important;
+    min-height: 76px !important;
+    height: auto !important;
+    padding: 8px 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+.sidebar #logo a.logo,
+.sidebar #logo a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
 }
 .sidebar #logo img {
-    max-height: 48px !important;
-    width: auto !important;
-    object-fit: contain;
-    margin: 0 auto;
-    display: block;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+    max-height: 72px !important;
+    width: 100% !important;
+    max-width: 210px !important;
+    height: auto !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+    display: block !important;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6)) !important;
+    transition: transform 0.25s ease !important;
+}
+.sidebar #logo a:hover img {
+    transform: scale(1.02);
 }
 .company-logo img {
     max-height: 64px !important;

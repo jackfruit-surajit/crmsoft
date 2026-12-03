@@ -16,8 +16,8 @@
                             <i class="fa fa-search"></i>
                         </button>
                     </div>
-                    <div id="search_results">
-                    </div>
+                    <!--<div id="search_results">-->
+                    <!--</div>-->
                     <!-- Search history disabled -->
 
                 </div>

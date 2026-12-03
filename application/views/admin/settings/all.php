@@ -20,7 +20,7 @@
             <?php
 } ?>
             <div class="col-md-3">
-                <h4 class="tw-font-semibold tw-mt-0 tw-text-neutral-800">
+                <h4 class="tw-font-semibold tw-mt-0 tw-text-white-800">
                     <?php echo _l('settings'); ?>
                 </h4>
                 <ul class="nav navbar-pills navbar-pills-flat nav-tabs nav-stacked">
@@ -81,7 +81,7 @@ foreach ($tabs as $group) { ?>
                 </div>
             </div>
             <div class="col-md-9">
-                <h4 class="tw-font-semibold tw-mt-0 tw-text-neutral-800">
+                <h4 class="tw-font-semibold tw-mt-0 tw-text-white-800">
                     <?php echo e($tab['name']); ?>
                 </h4>
                 <div class="panel_s">

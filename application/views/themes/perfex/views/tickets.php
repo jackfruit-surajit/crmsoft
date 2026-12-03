@@ -1,13 +1,13 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
 
-<h4 class="tw-mt-0 tw-font-semibold tw-text-lg tw-text-neutral-700 tickets-summary-heading">
+<h4 class="tw-mt-0 tw-font-semibold tw-text-lg tw-text-white-700 tickets-summary-heading">
     <?php echo _l('tickets_summary'); ?>
 </h4>
 
 <dl class="tw-grid tw-grid-cols-1 md:tw-grid-cols-5 tw-gap-2 sm:tw-gap-4 tw-mt-2 tw-mb-10">
     <?php foreach (get_clients_area_tickets_summary($ticket_statuses) as $status) { ?>
     <a href="<?php echo e($status['url']); ?>"
-        class="tw-border tw-border-solid tw-border-neutral-200 tw-rounded-md hover:tw-bg-neutral-100 <?php echo in_array($status['ticketstatusid'], $list_statuses) ? 'tw-bg-white' : 'tw-bg-neutral-50 '; ?>">
+        class="tw-border tw-border-solid tw-border-white-200 tw-rounded-md hover:tw-bg-neutral-100 <?php echo in_array($status['ticketstatusid'], $list_statuses) ? 'tw-bg-white' : 'tw-bg-neutral-50 '; ?>">
         <div class="tw-px-4 tw-py-5 sm:tw-px-4 sm:tw-py-2">
             <dt class="tw-font-medium" style="color:<?php echo e($status['statuscolor']); ?>">
                 <?php echo e($status['translated_name']); ?>
@@ -23,7 +23,7 @@
 </dl>
 
 <div class="tw-flex tw-items-center tw-justify-between tw-mb-3">
-    <h4 class="tw-my-0 tw-font-semibold tw-text-lg tw-text-neutral-700 section-heading section-heading-tickets">
+    <h4 class="tw-my-0 tw-font-semibold tw-text-lg tw-text-white-700 section-heading section-heading-tickets">
         <?php echo _l('clients_tickets_heading'); ?>
     </h4>
     <a href="<?php echo site_url('clients/open_ticket'); ?>" class="btn btn-primary new-ticket">

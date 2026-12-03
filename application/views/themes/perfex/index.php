@@ -66,6 +66,9 @@ get_template_part($navigationEnabled ? 'navigation' : '');
     */
     app_js_alerts();
 ?>
+
+<script src="<?php echo base_url('assets/js/pwa-install.js?v=' . filemtime(FCPATH . 'assets/js/pwa-install.js')); ?>"></script>
+
 </body>
 
 </html>
