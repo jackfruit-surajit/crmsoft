@@ -20,7 +20,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 
 if (!defined('APP_BASE_URL')) {
-    if (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] !== 'localhost' && $_SERVER['HTTP_HOST'] !== '127.0.0.1') {
+    if (isset($_SERVER['HTTP_HOST']) && !empty($_SERVER['HTTP_HOST'])) {
         $is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
             || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443)
             || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')
@@ -58,17 +58,17 @@ define('APP_DB_HOSTNAME', 'localhost');
 /**
  * The username used to connect to the database
  */
-define('APP_DB_USERNAME', 'systembeetrx_systembeetrx');
+define('APP_DB_USERNAME', 'root');
 
 /**
  * The password used to connect to the database
  */
-define('APP_DB_PASSWORD', 'u.so$I*qrO+TBSyg');
+define('APP_DB_PASSWORD', '');
 
 /**
  * The name of the database you want to connect to
  */
-define('APP_DB_NAME', 'systembeetrx_crm');
+define('APP_DB_NAME', 'crmsoft');
 
 /**
  * @since  2.3.0
