@@ -106,6 +106,13 @@ function theme_assets()
         'theme-css',
         base_url($CI->app_scripts->core_file(theme_assets_path() . '/css', 'style.css')) . '?v=' . $CI->app_css->core_version()
     );
+
+    if (file_exists(FCPATH . 'assets/themes/perfex/css/client-portal.css')) {
+        $CI->app_css->theme(
+            'client-portal-css',
+            base_url('assets/themes/perfex/css/client-portal.css') . '?v=' . filemtime(FCPATH . 'assets/themes/perfex/css/client-portal.css')
+        );
+    }
     
     if (file_exists(FCPATH . 'assets/themes/perfex/css/client-login.css')) {
         $CI->app_css->theme(

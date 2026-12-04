@@ -1,0 +1,691 @@
+/* ==========================================================================
+   BEETRX Client Portal - Colorful & Premium Glassmorphism UI
+   Applies to /clients/ portal pages (excludes login & printable document views)
+   ========================================================================== */
+
+body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.viewcontract):not(.viewproposal):not(.viewsubscription) {
+    background:
+        radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 90% 15%, rgba(236, 72, 153, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 82% 85%, rgba(6, 182, 212, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.12) 0%, transparent 40%),
+        linear-gradient(135deg, #090c1a 0%, #10142a 50%, #0a1324 100%) !important;
+    background-attachment: fixed !important;
+    color: #e2e8f0 !important;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.viewcontract):not(.viewproposal):not(.viewsubscription) #wrapper {
+    flex: 1 0 auto;
+    background: transparent !important;
+}
+
+body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.viewcontract):not(.viewproposal):not(.viewsubscription) #content {
+    background: transparent !important;
+    padding-top: 24px;
+    padding-bottom: 36px;
+}
+
+/* --------------------------------------------------------------------------
+   1. TOP NAVIGATION HEADER (Frosted Glass + Uniform Alignment)
+   -------------------------------------------------------------------------- */
+body.customers:not(.customers_login) nav.navbar.navbar-default.header {
+    background: rgba(10, 14, 28, 0.82) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    margin-bottom: 0;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+body.customers:not(.customers_login) nav.navbar.navbar-default.header::after {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #f59e0b 0%, #ec4899 30%, #8b5cf6 60%, #06b6d4 85%, #10b981 100%);
+    opacity: 0.75;
+}
+
+body.customers:not(.customers_login) nav.navbar .navbar-brand.logo {
+    padding: 0 15px 0 0 !important;
+    margin: 0 !important;
+    height: 74px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+body.customers:not(.customers_login) nav.navbar .navbar-brand.logo img {
+    max-height: 38px !important;
+    height: auto !important;
+    width: auto !important;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+}
+
+@media (min-width: 768px) {
+    body.customers:not(.customers_login) nav.navbar .navbar-header {
+        height: 74px;
+        display: flex;
+        align-items: center;
+    }
+
+    body.customers:not(.customers_login) nav.navbar .navbar-nav.navbar-right {
+        display: flex !important;
+        align-items: center !important;
+        height: 74px !important;
+        margin: 0 !important;
+        gap: 4px;
+    }
+
+    body.customers:not(.customers_login) nav.navbar .navbar-nav > li {
+        float: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        margin: 0 !important;
+    }
+}
+
+body.customers:not(.customers_login) nav.navbar .navbar-nav > li > a {
+    color: #cbd5e1 !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+    line-height: 1 !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+    margin: 0 !important;
+    padding: 0 13px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+body.customers:not(.customers_login) nav.navbar .navbar-nav > li > a:hover,
+body.customers:not(.customers_login) nav.navbar .navbar-nav > li.active > a {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.34), rgba(236, 72, 153, 0.26)) !important;
+    box-shadow: 0 0 14px rgba(99, 102, 241, 0.25);
+}
+
+body.customers:not(.customers_login) nav.navbar .navbar-nav > li.customers-nav-item-pwa-install > a.client-pwa-nav-link {
+    padding: 0 !important;
+    height: 38px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+body.customers:not(.customers_login) nav.navbar .navbar-nav > li.customers-nav-item-pwa-install > a.client-pwa-nav-link .client-pwa-pill {
+    height: 38px !important;
+    padding: 0 14px !important;
+    border-radius: 10px !important;
+}
+
+body.customers:not(.customers_login) nav.navbar .navbar-nav > li.customers-nav-item-profile > a {
+    padding: 0 6px !important;
+}
+
+body.customers:not(.customers_login) .client-profile-image-small {
+    border: 2px solid rgba(212, 175, 55, 0.75);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+body.customers:not(.customers_login) nav.navbar .navbar-toggle {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+}
+
+body.customers:not(.customers_login) nav.navbar .navbar-toggle .icon-bar {
+    background-color: #f8fafc !important;
+}
+
+/* Header Dropdown Menus */
+body.customers:not(.customers_login) nav.navbar .dropdown-menu {
+    background: rgba(16, 21, 42, 0.96) !important;
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(168, 85, 247, 0.32) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7) !important;
+    padding: 8px !important;
+    margin-top: 8px !important;
+}
+
+body.customers:not(.customers_login) nav.navbar .dropdown-menu > li > a {
+    color: #e2e8f0 !important;
+    border-radius: 8px !important;
+    padding: 9px 14px !important;
+    font-size: 13.5px;
+    transition: all 0.2s ease;
+}
+
+body.customers:not(.customers_login) nav.navbar .dropdown-menu > li > a:hover,
+body.customers:not(.customers_login) nav.navbar .dropdown-menu > li.active > a {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(236, 72, 153, 0.28)) !important;
+    color: #ffffff !important;
+}
+
+@media (max-width: 767px) {
+    body.customers:not(.customers_login) nav.navbar .navbar-brand.logo {
+        height: 60px !important;
+        padding-left: 15px !important;
+    }
+
+    body.customers:not(.customers_login) nav.navbar .navbar-collapse {
+        border-color: rgba(255, 255, 255, 0.08) !important;
+        background: rgba(12, 16, 34, 0.96);
+    }
+
+    body.customers:not(.customers_login) nav.navbar .navbar-nav > li > a {
+        width: 100%;
+        justify-content: flex-start !important;
+        height: 40px !important;
+        padding: 0 14px !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   2. SUBMENU BAR (Files, Calendar, etc.)
+   -------------------------------------------------------------------------- */
+body.customers:not(.customers_login) ul.submenu.customer-top-submenu {
+    background: rgba(17, 23, 44, 0.78) !important;
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 14px !important;
+    padding: 8px 12px !important;
+    margin-bottom: 22px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+body.customers:not(.customers_login) ul.submenu.customer-top-submenu > li {
+    margin: 0 !important;
+}
+
+body.customers:not(.customers_login) ul.submenu.customer-top-submenu > li > a {
+    color: #cbd5e1 !important;
+    font-weight: 500;
+    padding: 7px 14px !important;
+    border-radius: 10px !important;
+    transition: all 0.25s ease;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+body.customers:not(.customers_login) ul.submenu.customer-top-submenu > li > a:hover {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.28), rgba(99, 102, 241, 0.28)) !important;
+    border-color: rgba(56, 189, 248, 0.45);
+    transform: translateY(-1px);
+}
+
+body.customers:not(.customers_login) ul.submenu.customer-top-submenu > li > a svg {
+    color: #38bdf8;
+}
+
+/* --------------------------------------------------------------------------
+   3. GREETING, HEADINGS & LINKS
+   -------------------------------------------------------------------------- */
+body.customers:not(.customers_login) #greeting {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    margin-bottom: 18px !important;
+    background: linear-gradient(90deg, #ffffff 0%, #c7d2fe 45%, #fbcfe8 80%, #fde68a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.customers:not(.customers_login) h1,
+body.customers:not(.customers_login) h2,
+body.customers:not(.customers_login) h3,
+body.customers:not(.customers_login) h4,
+body.customers:not(.customers_login) .projects-summary-heading,
+body.customers:not(.customers_login) .invoices-quick-info-heading {
+    color: #f8fafc !important;
+}
+
+body.customers:not(.customers_login) .tw-text-neutral-700,
+body.customers:not(.customers_login) .tw-text-neutral-800,
+body.customers:not(.customers_login) .tw-text-neutral-900 {
+    color: #f1f5f9 !important;
+}
+
+body.customers:not(.customers_login) .tw-text-neutral-500,
+body.customers:not(.customers_login) .tw-text-neutral-600,
+body.customers:not(.customers_login) .text-muted {
+    color: #94a3b8 !important;
+}
+
+body.customers:not(.customers_login) #content a:not(.btn):not(.label):not(.badge):not([role="tab"]) {
+    color: #38bdf8;
+    transition: color 0.2s ease;
+}
+
+body.customers:not(.customers_login) #content a:not(.btn):not(.label):not(.badge):not([role="tab"]):hover {
+    color: #f472b6;
+}
+
+/* --------------------------------------------------------------------------
+   4. COLORFUL SUMMARY STAT CARDS (Projects, Invoices, Estimates, Proposals)
+   -------------------------------------------------------------------------- */
+body.customers:not(.customers_login) dl.tw-grid > a,
+body.customers:not(.customers_login) .section-client-dashboard dl.tw-grid > a {
+    background: rgba(17, 23, 44, 0.85) !important;
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+body.customers:not(.customers_login) dl.tw-grid > a::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6366f1, #ec4899);
+}
+
+body.customers:not(.customers_login) dl.tw-grid > a:nth-child(2)::before {
+    background: linear-gradient(90deg, #06b6d4, #3b82f6);
+}
+
+body.customers:not(.customers_login) dl.tw-grid > a:nth-child(3)::before {
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+}
+
+body.customers:not(.customers_login) dl.tw-grid > a:nth-child(4)::before {
+    background: linear-gradient(90deg, #10b981, #06b6d4);
+}
+
+body.customers:not(.customers_login) dl.tw-grid > a:nth-child(5)::before {
+    background: linear-gradient(90deg, #a855f7, #ec4899);
+}
+
+body.customers:not(.customers_login) dl.tw-grid > a:hover {
+    transform: translateY(-4px);
+    background: rgba(25, 33, 62, 0.94) !important;
+    border-color: rgba(168, 85, 247, 0.48) !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 22px rgba(99, 102, 241, 0.22);
+}
+
+body.customers:not(.customers_login) dl.tw-grid > a dd .tw-text-primary-600 {
+    color: #ffffff !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. GLASS PANELS & CARDS
+   -------------------------------------------------------------------------- */
+body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.viewcontract):not(.viewproposal):not(.viewsubscription) .panel_s,
+body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.viewcontract):not(.viewproposal):not(.viewsubscription) .panel {
+    background: rgba(17, 23, 44, 0.84) !important;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45) !important;
+    overflow: hidden;
+    position: relative;
+}
+
+body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.viewcontract):not(.viewproposal):not(.viewsubscription) .panel_s::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #f59e0b 0%, #ec4899 30%, #8b5cf6 60%, #06b6d4 85%, #10b981 100%);
+    opacity: 0.85;
+}
+
+body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.viewcontract):not(.viewproposal):not(.viewsubscription) .panel-body {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+    padding: 24px !important;
+}
+
+body.customers:not(.customers_login) hr {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Invoice Quick Stats Progress Bars */
+body.customers:not(.customers_login) .invoices-stats .stats-numbers {
+    color: #f8fafc !important;
+    font-weight: 700;
+}
+
+body.customers:not(.customers_login) .invoices-stats .progress {
+    background: rgba(255, 255, 255, 0.08) !important;
+    height: 8px !important;
+    border-radius: 9999px !important;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+body.customers:not(.customers_login) .progress-bar-success {
+    background: linear-gradient(90deg, #10b981, #34d399) !important;
+}
+
+body.customers:not(.customers_login) .progress-bar-danger {
+    background: linear-gradient(90deg, #ef4444, #f43f5e) !important;
+}
+
+body.customers:not(.customers_login) .progress-bar-warning {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. TABLES & DATATABLES
+   -------------------------------------------------------------------------- */
+body.customers:not(.customers_login) .table {
+    color: #e2e8f0 !important;
+    background: transparent !important;
+}
+
+body.customers:not(.customers_login) .table > thead > tr > th {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #c7d2fe !important;
+    border-bottom: 1px solid rgba(168, 85, 247, 0.3) !important;
+    border-top: none !important;
+    font-weight: 600;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 13px 14px !important;
+}
+
+body.customers:not(.customers_login) .table > tbody > tr > td {
+    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+    color: #e2e8f0 !important;
+    padding: 13px 14px !important;
+    vertical-align: middle;
+}
+
+body.customers:not(.customers_login) .table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+body.customers:not(.customers_login) .table-hover > tbody > tr:hover,
+body.customers:not(.customers_login) table.dataTable tbody tr:hover {
+    background-color: rgba(99, 102, 241, 0.14) !important;
+}
+
+body.customers:not(.customers_login) .dataTables_wrapper .dataTables_length label,
+body.customers:not(.customers_login) .dataTables_wrapper .dataTables_filter label,
+body.customers:not(.customers_login) .dataTables_wrapper .dataTables_info {
+    color: #94a3b8 !important;
+}
+
+body.customers:not(.customers_login) .dataTables_wrapper .dataTables_filter input,
+body.customers:not(.customers_login) .dataTables_wrapper .dataTables_length select {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #f8fafc !important;
+    border-radius: 10px !important;
+    padding: 5px 10px !important;
+}
+
+body.customers:not(.customers_login) .pagination > li > a,
+body.customers:not(.customers_login) .pagination > li > span {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #cbd5e1 !important;
+    border-radius: 8px !important;
+    margin: 0 2px;
+}
+
+body.customers:not(.customers_login) .pagination > .active > a,
+body.customers:not(.customers_login) .pagination > .active > span {
+    background: linear-gradient(135deg, #6366f1, #ec4899) !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. FORMS, INPUTS, SELECTS & BUTTONS
+   -------------------------------------------------------------------------- */
+body.customers:not(.customers_login) label,
+body.customers:not(.customers_login) .control-label {
+    color: #cbd5e1 !important;
+}
+
+body.customers:not(.customers_login) .form-control,
+body.customers:not(.customers_login) select.form-control,
+body.customers:not(.customers_login) textarea.form-control {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #f8fafc !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+body.customers:not(.customers_login) .form-control:focus {
+    border-color: #a855f7 !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2) !important;
+}
+
+body.customers:not(.customers_login) select.form-control option {
+    background: #141932;
+    color: #f8fafc;
+}
+
+body.customers:not(.customers_login) .bootstrap-select > .dropdown-toggle {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #f8fafc !important;
+    border-radius: 10px !important;
+}
+
+body.customers:not(.customers_login) .bootstrap-select .dropdown-menu {
+    background: #141932 !important;
+    border: 1px solid rgba(168, 85, 247, 0.35) !important;
+    border-radius: 12px !important;
+}
+
+body.customers:not(.customers_login) .bootstrap-select .dropdown-menu li a {
+    color: #e2e8f0 !important;
+}
+
+body.customers:not(.customers_login) .bootstrap-select .dropdown-menu li a:hover,
+body.customers:not(.customers_login) .bootstrap-select .dropdown-menu li.selected a {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(236, 72, 153, 0.3)) !important;
+    color: #ffffff !important;
+}
+
+/* Vibrant Gradient Buttons */
+body.customers:not(.customers_login) .btn-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 55%, #ec4899 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35);
+    transition: all 0.25s ease;
+}
+
+body.customers:not(.customers_login) .btn-primary:hover,
+body.customers:not(.customers_login) .btn-primary:focus {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(168, 85, 247, 0.5) !important;
+    color: #ffffff !important;
+}
+
+body.customers:not(.customers_login) .btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+body.customers:not(.customers_login) .btn-info {
+    background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+}
+
+body.customers:not(.customers_login) .btn-default {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    color: #e2e8f0 !important;
+    border-radius: 10px !important;
+}
+
+body.customers:not(.customers_login) .btn-default:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. NAV TABS, MODALS, ALERTS & FOOTER
+   -------------------------------------------------------------------------- */
+body.customers:not(.customers_login) .nav-tabs {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+body.customers:not(.customers_login) .nav-tabs > li > a {
+    color: #94a3b8 !important;
+    border-radius: 10px 10px 0 0 !important;
+}
+
+body.customers:not(.customers_login) .nav-tabs > li.active > a,
+body.customers:not(.customers_login) .nav-tabs > li.active > a:hover,
+body.customers:not(.customers_login) .nav-tabs > li.active > a:focus {
+    background: rgba(99, 102, 241, 0.22) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(168, 85, 247, 0.4) !important;
+    border-bottom-color: transparent !important;
+}
+
+body.customers:not(.customers_login) .modal-content {
+    background: #13182e !important;
+    border: 1px solid rgba(168, 85, 247, 0.35) !important;
+    border-radius: 18px !important;
+    color: #e2e8f0 !important;
+}
+
+body.customers:not(.customers_login) .modal-header,
+body.customers:not(.customers_login) .modal-footer {
+    border-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.viewcontract):not(.viewproposal):not(.viewsubscription) footer.footer {
+    background: rgba(10, 14, 28, 0.75) !important;
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #94a3b8 !important;
+    margin-top: auto;
+}
+
+body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.viewcontract):not(.viewproposal):not(.viewsubscription) footer.footer a {
+    color: #38bdf8 !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. KNOWLEDGE BASE HERO JUMBOTRON & ARTICLES
+   -------------------------------------------------------------------------- */
+body.customers:not(.customers_login) .jumbotron.kb-search-jumbotron {
+    margin-top: -24px !important;
+    margin-bottom: 26px !important;
+    padding: 46px 0 40px 0 !important;
+    background:
+        radial-gradient(circle at 15% 30%, rgba(99, 102, 241, 0.34) 0%, transparent 50%),
+        radial-gradient(circle at 85% 25%, rgba(236, 72, 153, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.22) 0%, transparent 55%),
+        rgba(14, 19, 38, 0.88) !important;
+    border-top: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
+    position: relative;
+}
+
+body.customers:not(.customers_login) .kb-search-jumbotron .kb-search-heading {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    margin-bottom: 24px !important;
+    background: linear-gradient(90deg, #ffffff 0%, #c7d2fe 45%, #fbcfe8 80%, #fde68a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.customers:not(.customers_login) .kb-search .input-group {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(99, 102, 241, 0.2);
+    border-radius: 14px;
+}
+
+body.customers:not(.customers_login) .kb-search input[type="search"].kb-search-input {
+    height: 52px !important;
+    padding-left: 44px !important;
+    font-size: 15.5px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-right: none !important;
+    border-radius: 14px 0 0 14px !important;
+    color: #ffffff !important;
+}
+
+body.customers:not(.customers_login) .kb-search input[type="search"].kb-search-input::placeholder {
+    color: #94a3b8 !important;
+}
+
+body.customers:not(.customers_login) .kb-search input[type="search"].kb-search-input:focus {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: #a855f7 !important;
+    padding-left: 44px !important;
+}
+
+body.customers:not(.customers_login) .kb-search .kb-search-icon {
+    left: 14px !important;
+    top: 18px !important;
+    color: #38bdf8 !important;
+    z-index: 5;
+}
+
+body.customers:not(.customers_login) .kb-search button[type="submit"].kb-search-button {
+    height: 52px !important;
+    padding: 0 26px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    border-radius: 0 14px 14px 0 !important;
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 55%, #ec4899 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+}
+
+body.customers:not(.customers_login) .kb-search button[type="submit"].kb-search-button:hover {
+    filter: brightness(1.1);
+}
+
+body.customers:not(.customers_login) .tw-divide-neutral-200 > :not([hidden]) ~ :not([hidden]) {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.customers:not(.customers_login) .badge.tw-bg-neutral-50 {
+    background: rgba(99, 102, 241, 0.25) !important;
+    color: #e0e7ff !important;
+    border: 1px solid rgba(168, 85, 247, 0.4) !important;
+}
