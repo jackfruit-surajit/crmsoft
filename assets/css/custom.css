@@ -254,10 +254,32 @@
 }
 
 /* Setup menu & customizer toggle */
+#setup-menu-wrapper,
 .setup-menu-wrapper,
 #setup-menu {
     background: #0f1116 !important;
     border-right: 1px solid rgba(212, 175, 55, 0.25) !important;
+}
+
+#setup-menu-wrapper.display-block {
+    display: block !important;
+    z-index: 1050 !important;
+    margin-left: 0 !important;
+}
+
+#setup-menu-wrapper.fadeOutLeft,
+#setup-menu-wrapper.fadeOutRight {
+    pointer-events: none !important;
+    z-index: -1 !important;
+}
+
+#setup-menu > li:first-child {
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25) !important;
+    color: #ffd700 !important;
+}
+
+#setup-menu .close-customizer {
+    color: #ffd700 !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -1957,7 +1979,7 @@ body.page-small.show-sidebar #wrapper {
     background: #0b0d14 !important;
 }
 
-/* Mobile Sidebar Menu (#menu) when opened */
+/* Mobile Sidebar Menu (#menu) & Setup Menu (#setup-menu-wrapper) when opened */
 @media (max-width: 768px) {
     body.page-small.show-sidebar #menu,
     body.show-sidebar #menu,
@@ -1966,6 +1988,31 @@ body.page-small.show-sidebar #wrapper {
         border-right: 1px solid rgba(212, 175, 55, 0.35) !important;
         box-shadow: 6px 0 30px rgba(0, 0, 0, 0.9) !important;
         z-index: 1000 !important;
+    }
+
+    body.page-small #setup-menu-wrapper.display-block,
+    body.show-sidebar #setup-menu-wrapper.display-block,
+    .admin #setup-menu-wrapper.display-block {
+        display: block !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        height: 100% !important;
+        width: 230px !important;
+        margin-left: 0 !important;
+        background-color: #0f1116 !important;
+        border-right: 1px solid rgba(212, 175, 55, 0.4) !important;
+        box-shadow: 8px 0 32px rgba(0, 0, 0, 0.95) !important;
+        z-index: 1050 !important;
+        overflow-y: auto !important;
+    }
+
+    #setup-menu-wrapper.fadeOutLeft,
+    #setup-menu-wrapper.fadeOutRight {
+        display: none !important;
+        pointer-events: none !important;
+        z-index: -1 !important;
     }
 }
 
