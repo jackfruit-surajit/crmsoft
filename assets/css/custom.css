@@ -2286,3 +2286,15 @@ ul.search-history,
     border: none !important;
     overflow: hidden !important;
 }
+
+/* --------------------------------------------------------------------------
+   14. PURE WHITE .tw-text-neutral-700 GLOBAL OVERRIDE
+   -------------------------------------------------------------------------- */
+.admin .tw-text-neutral-700,
+.admin .panel_s .tw-text-neutral-700,
+.admin .panel-body .tw-text-neutral-700,
+.admin .top_stats_wrapper .tw-text-neutral-700,
+.admin #header .dropdown-menu a[class*="tw-text-neutral-700"],
+.tw-text-neutral-700 {
+    color: #ffffff !important;
+}

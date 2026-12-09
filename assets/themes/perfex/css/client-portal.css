@@ -689,3 +689,18 @@ body.customers:not(.customers_login) .badge.tw-bg-neutral-50 {
     color: #e0e7ff !important;
     border: 1px solid rgba(168, 85, 247, 0.4) !important;
 }
+
+/* --------------------------------------------------------------------------
+   10. GDPR PAGE HEADINGS
+   -------------------------------------------------------------------------- */
+body.customers:not(.customers_login) .gdpr-right .gdpr-right-heading,
+body.customers:not(.customers_login) .gdpr-right h3.gdpr-right-heading {
+    color: #000000 !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. PURE WHITE .tw-text-neutral-700 OVERRIDE
+   -------------------------------------------------------------------------- */
+body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.viewcontract):not(.viewproposal):not(.viewsubscription) .tw-text-neutral-700 {
+    color: #ffffff !important;
+}
