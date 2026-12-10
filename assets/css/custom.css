@@ -810,8 +810,10 @@ body.page-small.show-sidebar #wrapper,
     border-color: #ffd700 !important;
     box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25) !important;
 }
-.admin .control-label {
-    color: #e2e8f0 !important;
+.admin .control-label,
+.admin .form-group > label,
+.admin label[for="contract_value"] {
+    color: #ffffff !important;
 }
 .admin .bootstrap-select .btn {
     background-color: #0c0e14 !important;
@@ -942,21 +944,124 @@ body.page-small.show-sidebar #wrapper,
 }
 
 /* Date/Time Picker in Dark */
-.admin .xdsoft_datetimepicker {
+.admin .xdsoft_datetimepicker,
+.xdsoft_datetimepicker {
     background-color: #141722 !important;
-    border: 1px solid rgba(212, 175, 55, 0.3) !important;
+    border: 1px solid rgba(212, 175, 55, 0.35) !important;
     color: #e2e8f0 !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85) !important;
+    border-radius: 10px !important;
+}
+.admin .xdsoft_datetimepicker .xdsoft_monthpicker,
+.xdsoft_datetimepicker .xdsoft_monthpicker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+.admin .xdsoft_datetimepicker .xdsoft_label,
+.xdsoft_datetimepicker .xdsoft_label {
+    background-color: #1b2030 !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(212, 175, 55, 0.28) !important;
+    border-radius: 6px !important;
+    padding: 4px 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px;
+    float: none !important;
+    width: auto !important;
+}
+.admin .xdsoft_datetimepicker .xdsoft_label > span,
+.xdsoft_datetimepicker .xdsoft_label > span {
+    color: #f8fafc !important;
+}
+.admin .xdsoft_datetimepicker .xdsoft_label:hover,
+.xdsoft_datetimepicker .xdsoft_label:hover {
+    background-color: #23293d !important;
+    border-color: rgba(212, 175, 55, 0.6) !important;
+}
+.admin .xdsoft_datetimepicker .xdsoft_label i,
+.admin .xdsoft_datetimepicker .xdsoft_prev,
+.admin .xdsoft_datetimepicker .xdsoft_next,
+.admin .xdsoft_datetimepicker .xdsoft_today_button,
+.xdsoft_datetimepicker .xdsoft_label i,
+.xdsoft_datetimepicker .xdsoft_prev,
+.xdsoft_datetimepicker .xdsoft_next,
+.xdsoft_datetimepicker .xdsoft_today_button {
+    filter: brightness(0) invert(0.9) !important;
+    opacity: 0.85 !important;
+}
+.admin .xdsoft_datetimepicker .xdsoft_prev:hover,
+.admin .xdsoft_datetimepicker .xdsoft_next:hover,
+.admin .xdsoft_datetimepicker .xdsoft_today_button:hover,
+.xdsoft_datetimepicker .xdsoft_prev:hover,
+.xdsoft_datetimepicker .xdsoft_next:hover,
+.xdsoft_datetimepicker .xdsoft_today_button:hover {
+    opacity: 1 !important;
+}
+.admin .xdsoft_datetimepicker .xdsoft_label > .xdsoft_select,
+.xdsoft_datetimepicker .xdsoft_label > .xdsoft_select {
+    background: #141722 !important;
+    border: 1px solid rgba(212, 175, 55, 0.45) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.9) !important;
+    color: #f8fafc !important;
+    top: 32px !important;
+}
+.admin .xdsoft_datetimepicker .xdsoft_label > .xdsoft_select > div > .xdsoft_option,
+.xdsoft_datetimepicker .xdsoft_label > .xdsoft_select > div > .xdsoft_option {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+    padding: 5px 12px !important;
+    font-weight: 500 !important;
+    text-align: left !important;
+}
+.admin .xdsoft_datetimepicker .xdsoft_label > .xdsoft_select > div > .xdsoft_option:hover,
+.xdsoft_datetimepicker .xdsoft_label > .xdsoft_select > div > .xdsoft_option:hover {
+    background: rgba(212, 175, 55, 0.22) !important;
+    color: #ffd700 !important;
+}
+.admin .xdsoft_datetimepicker .xdsoft_label > .xdsoft_select > div > .xdsoft_option.xdsoft_current,
+.xdsoft_datetimepicker .xdsoft_label > .xdsoft_select > div > .xdsoft_option.xdsoft_current {
+    background: var(--gold-gradient) !important;
+    box-shadow: none !important;
+    color: #0b0d11 !important;
+    font-weight: 700 !important;
+}
+.admin .xdsoft_datetimepicker .xdsoft_scrollbar > .xdsoft_scroller,
+.xdsoft_datetimepicker .xdsoft_scrollbar > .xdsoft_scroller {
+    background: rgba(212, 175, 55, 0.5) !important;
 }
 .admin .xdsoft_datetimepicker .xdsoft_calendar td,
-.admin .xdsoft_datetimepicker .xdsoft_calendar th {
+.admin .xdsoft_datetimepicker .xdsoft_calendar th,
+.xdsoft_datetimepicker .xdsoft_calendar td,
+.xdsoft_datetimepicker .xdsoft_calendar th {
     background: transparent !important;
     color: #e2e8f0 !important;
     border-color: rgba(255, 255, 255, 0.08) !important;
 }
+.admin .xdsoft_datetimepicker .xdsoft_calendar th,
+.xdsoft_datetimepicker .xdsoft_calendar th {
+    color: #ffd700 !important;
+}
+.admin .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_other_month,
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_other_month {
+    color: #64748b !important;
+}
+.admin .xdsoft_datetimepicker .xdsoft_calendar td:hover,
+.xdsoft_datetimepicker .xdsoft_calendar td:hover {
+    background: rgba(212, 175, 55, 0.22) !important;
+    color: #ffd700 !important;
+}
 .admin .xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_current,
-.admin .xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div.xdsoft_current {
+.admin .xdsoft_datetimepicker .xdsoft_timepicker .xdsoft_time_box > div > div.xdsoft_current,
+.xdsoft_datetimepicker .xdsoft_calendar td.xdsoft_current {
     background: var(--gold-gradient) !important;
+    box-shadow: none !important;
     color: #0b0d11 !important;
+    font-weight: 700 !important;
 }
 
 /* Badges, Labels & Tags */
@@ -1917,6 +2022,26 @@ div.dt-button-collection button.dt-button.active {
 
 .admin .bootstrap-select .dropdown-menu .inner li.disabled a {
     color: #64748b !important;
+}
+
+.admin .bootstrap-select .dropdown-menu li.no-results,
+.admin .bootstrap-select .dropdown-menu .inner li.no-results,
+.bootstrap-select .dropdown-menu li.no-results {
+    background-color: #1a1e2e !important;
+    color: #f8fafc !important;
+    padding: 8px 14px !important;
+    border-radius: 6px !important;
+    margin: 4px 6px !important;
+}
+
+.admin .bootstrap-select .dropdown-menu .dropdown-header,
+.admin .bootstrap-select .dropdown-menu .bs-actionsbox {
+    background-color: #141722 !important;
+    color: #ffd700 !important;
+}
+
+.admin .bootstrap-select .dropdown-menu .divider {
+    background-color: rgba(212, 175, 55, 0.2) !important;
 }
 
 /* Dashboard Filter & Chart Dropdowns */
