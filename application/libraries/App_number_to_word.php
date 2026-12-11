@@ -68,6 +68,11 @@ class App_number_to_word
 
     public function convert($in_val = 0, $in_currency0 = '', $in_currency1 = true)
     {
+        if (empty($in_currency0)) {
+            $baseCurrency = get_base_currency();
+            $in_currency0 = $baseCurrency ? $baseCurrency->name : 'AED';
+        }
+
         $this->original_val = $in_val;
         $this->val          = $in_val;
 
