@@ -704,3 +704,111 @@ body.customers:not(.customers_login) .gdpr-right h3.gdpr-right-heading {
 body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.viewcontract):not(.viewproposal):not(.viewsubscription) .tw-text-neutral-700 {
     color: #ffffff !important;
 }
+
+/* --------------------------------------------------------------------------
+   12. PRINTABLE DOCUMENT VIEWS (INVOICE, ESTIMATE, CONTRACT, PROPOSAL)
+   -------------------------------------------------------------------------- */
+body.viewinvoice .panel_s,
+body.viewestimate .panel_s,
+body.viewcontract .panel_s,
+body.viewproposal .panel_s,
+body.viewsubscription .panel_s {
+    background: #ffffff !important;
+    color: #1e293b !important;
+}
+
+body.viewinvoice .panel_s .panel-body,
+body.viewestimate .panel_s .panel-body,
+body.viewcontract .panel_s .panel-body,
+body.viewproposal .panel_s .panel-body,
+body.viewsubscription .panel_s .panel-body {
+    color: #1e293b !important;
+}
+
+body.viewinvoice .panel_s h1,
+body.viewinvoice .panel_s h2,
+body.viewinvoice .panel_s h3,
+body.viewinvoice .panel_s h4,
+body.viewinvoice .panel_s h5,
+body.viewinvoice .panel_s h6,
+body.viewinvoice .panel_s .bold,
+body.viewinvoice .panel_s strong,
+body.viewestimate .panel_s h1,
+body.viewestimate .panel_s h2,
+body.viewestimate .panel_s h3,
+body.viewestimate .panel_s h4,
+body.viewestimate .panel_s .bold,
+body.viewestimate .panel_s strong,
+body.viewcontract .panel_s h1,
+body.viewcontract .panel_s h2,
+body.viewcontract .panel_s h3,
+body.viewcontract .panel_s h4,
+body.viewproposal .panel_s h1,
+body.viewproposal .panel_s h2,
+body.viewproposal .panel_s h3,
+body.viewproposal .panel_s h4,
+body.viewsubscription .panel_s h1,
+body.viewsubscription .panel_s h2,
+body.viewsubscription .panel_s h3,
+body.viewsubscription .panel_s h4 {
+    color: #0f172a !important;
+}
+
+body.viewinvoice .panel_s .tw-text-neutral-700,
+body.viewinvoice .panel_s .tw-text-neutral-800,
+body.viewinvoice .panel_s .tw-text-neutral-900,
+body.viewinvoice .panel_s .invoice-html-note,
+body.viewinvoice .panel_s address,
+body.viewinvoice .panel_s p,
+body.viewinvoice .panel_s span:not(.label):not(.badge),
+body.viewestimate .panel_s .tw-text-neutral-700,
+body.viewestimate .panel_s .tw-text-neutral-800,
+body.viewestimate .panel_s .tw-text-neutral-900,
+body.viewestimate .panel_s address,
+body.viewestimate .panel_s p,
+body.viewcontract .panel_s .tw-text-neutral-700,
+body.viewcontract .panel_s .tw-text-neutral-800,
+body.viewproposal .panel_s .tw-text-neutral-700,
+body.viewproposal .panel_s .tw-text-neutral-800 {
+    color: #1e293b !important;
+}
+
+body.viewinvoice .panel_s .text-muted,
+body.viewinvoice .panel_s .tw-text-neutral-500,
+body.viewinvoice .panel_s .tw-text-neutral-600,
+body.viewestimate .panel_s .text-muted,
+body.viewestimate .panel_s .tw-text-neutral-500,
+body.viewestimate .panel_s .tw-text-neutral-600,
+body.viewcontract .panel_s .text-muted,
+body.viewproposal .panel_s .text-muted {
+    color: #475569 !important;
+}
+
+body.viewinvoice .panel_s a:not(.btn):not(.label):not(.badge),
+body.viewestimate .panel_s a:not(.btn):not(.label):not(.badge),
+body.viewcontract .panel_s a:not(.btn):not(.label):not(.badge),
+body.viewproposal .panel_s a:not(.btn):not(.label):not(.badge) {
+    color: #2563eb !important;
+}
+
+body.viewinvoice .panel_s .table > thead > tr > th,
+body.viewestimate .panel_s .table > thead > tr > th,
+body.viewproposal .panel_s .table > thead > tr > th {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+}
+
+body.viewinvoice .panel_s .table > tbody > tr > td,
+body.viewestimate .panel_s .table > tbody > tr > td,
+body.viewproposal .panel_s .table > tbody > tr > td {
+    color: #1e293b !important;
+    border-top: 1px solid #e2e8f0 !important;
+}
+
+body.viewinvoice .panel_s hr,
+body.viewestimate .panel_s hr,
+body.viewcontract .panel_s hr,
+body.viewproposal .panel_s hr {
+    border-color: #e2e8f0 !important;
+}

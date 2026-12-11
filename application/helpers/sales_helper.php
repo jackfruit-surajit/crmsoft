@@ -99,7 +99,9 @@ function app_format_money($amount, $currency, $excludeSymbol = false)
     /**
      * Check if currency is passed as Object from database or just currency name e.q. USD
      */
-    if (is_string($currency)) {
+    if (empty($currency)) {
+        $currency = get_base_currency();
+    } elseif (is_string($currency)) {
         $dbCurrency = get_currency($currency);
 
         // Check of currency found in case does not exists in database
