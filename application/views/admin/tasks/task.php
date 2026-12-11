@@ -389,7 +389,7 @@
                         <?php if (!isset($task)) { ?>
                         <div class="row">
                             <div class="col-md-6">
-                                <div class="form-group select-placeholder>">
+                                <div class="form-group select-placeholder">
                                     <label for="assignees"><?php echo _l('task_single_assignees'); ?></label>
                                     <select name="assignees[]" id="assignees" class="selectpicker" data-width="100%"
                                         data-none-selected-text="<?php echo _l('dropdown_non_selected_tex'); ?>"
@@ -534,18 +534,22 @@
                 if (_rel_type.val() == 'project') {
                     $.get(admin_url + 'projects/get_rel_project_data/' + $(this).val() + '/' + taskid,
                         function(project) {
-                            $("select[name='milestone']").html(project.milestones);
+                            var $milestonesParsed = $('<div>').html(project.milestones);
+                            var milestonesOptions = $milestonesParsed.find('select').length ? $milestonesParsed.find('select').html() : project.milestones;
+                            $("select[name='milestone']").html(milestonesOptions);
                             if (typeof(_milestone_selected_data) != 'undefined') {
                                 $("select[name='milestone']").val(_milestone_selected_data.id);
                                 $('input[name="duedate"]').val(_milestone_selected_data.due_date)
                             }
                             $("select[name='milestone']").selectpicker('refresh');
 
-                            $("#assignees").html(project.assignees);
+                            var $assigneesParsed = $('<div>').html(project.assignees);
+                            var assigneesOptions = $assigneesParsed.find('select').length ? $assigneesParsed.find('select').html() : project.assignees;
+                            $("#assignees").html(assigneesOptions);
                             if (typeof(_current_member) != 'undefined') {
                                 $("#assignees").val(_current_member);
                             }
-                            $("#assignees").selectpicker('refresh')
+                            $("#assignees").selectpicker('refresh');
                             if (project.billing_type == 3) {
                                 $('.task-hours').addClass('project-task-hours');
                             } else {
