@@ -11,7 +11,7 @@ body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.v
         radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.12) 0%, transparent 40%),
         linear-gradient(135deg, #090c1a 0%, #10142a 50%, #0a1324 100%) !important;
     background-attachment: fixed !important;
-    color: #e2e8f0 !important;
+    color: #ffffff !important;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -96,7 +96,7 @@ body.customers:not(.customers_login) nav.navbar .navbar-brand.logo img {
 }
 
 body.customers:not(.customers_login) nav.navbar .navbar-nav > li > a {
-    color: #cbd5e1 !important;
+    color: #ffffff !important;
     font-weight: 500 !important;
     font-size: 13.5px !important;
     line-height: 1 !important;
@@ -162,7 +162,7 @@ body.customers:not(.customers_login) nav.navbar .dropdown-menu {
 }
 
 body.customers:not(.customers_login) nav.navbar .dropdown-menu > li > a {
-    color: #e2e8f0 !important;
+    color: #ffffff !important;
     border-radius: 8px !important;
     padding: 9px 14px !important;
     font-size: 13.5px;
@@ -215,7 +215,7 @@ body.customers:not(.customers_login) ul.submenu.customer-top-submenu > li {
 }
 
 body.customers:not(.customers_login) ul.submenu.customer-top-submenu > li > a {
-    color: #cbd5e1 !important;
+    color: #ffffff !important;
     font-weight: 500;
     padding: 7px 14px !important;
     border-radius: 10px !important;
@@ -257,16 +257,18 @@ body.customers:not(.customers_login) .invoices-quick-info-heading {
     color: #f8fafc !important;
 }
 
-body.customers:not(.customers_login) .tw-text-neutral-700,
-body.customers:not(.customers_login) .tw-text-neutral-800,
-body.customers:not(.customers_login) .tw-text-neutral-900 {
-    color: #f1f5f9 !important;
-}
-
+body.customers:not(.customers_login) .tw-text-neutral-400,
 body.customers:not(.customers_login) .tw-text-neutral-500,
 body.customers:not(.customers_login) .tw-text-neutral-600,
-body.customers:not(.customers_login) .text-muted {
-    color: #94a3b8 !important;
+body.customers:not(.customers_login) .tw-text-neutral-700,
+body.customers:not(.customers_login) .tw-text-neutral-800,
+body.customers:not(.customers_login) .tw-text-neutral-900,
+body.customers:not(.customers_login) [class*="tw-text-slate-"],
+body.customers:not(.customers_login) [class*="tw-text-gray-"],
+body.customers:not(.customers_login) .text-muted,
+body.customers:not(.customers_login) .text-secondary,
+body.customers:not(.customers_login) small {
+    color: #ffffff !important;
 }
 
 body.customers:not(.customers_login) #content a:not(.btn):not(.label):not(.badge):not([role="tab"]) {
@@ -360,7 +362,7 @@ body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.v
 
 body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.viewcontract):not(.viewproposal):not(.viewsubscription) .panel-body {
     background: transparent !important;
-    color: #e2e8f0 !important;
+    color: #ffffff !important;
     padding: 24px !important;
 }
 
@@ -398,13 +400,14 @@ body.customers:not(.customers_login) .progress-bar-warning {
    6. TABLES & DATATABLES
    -------------------------------------------------------------------------- */
 body.customers:not(.customers_login) .table {
-    color: #e2e8f0 !important;
+    color: #ffffff !important;
     background: transparent !important;
 }
 
-body.customers:not(.customers_login) .table > thead > tr > th {
+body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.viewcontract):not(.viewproposal):not(.viewsubscription) .table > thead > tr > th,
+body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.viewcontract):not(.viewproposal):not(.viewsubscription) table.dataTable thead > tr > th {
     background: rgba(255, 255, 255, 0.05) !important;
-    color: #c7d2fe !important;
+    color: #ffffff !important;
     border-bottom: 1px solid rgba(168, 85, 247, 0.3) !important;
     border-top: none !important;
     font-weight: 600;
@@ -416,7 +419,7 @@ body.customers:not(.customers_login) .table > thead > tr > th {
 
 body.customers:not(.customers_login) .table > tbody > tr > td {
     border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
-    color: #e2e8f0 !important;
+    color: #ffffff !important;
     padding: 13px 14px !important;
     vertical-align: middle;
 }
@@ -433,7 +436,7 @@ body.customers:not(.customers_login) table.dataTable tbody tr:hover {
 body.customers:not(.customers_login) .dataTables_wrapper .dataTables_length label,
 body.customers:not(.customers_login) .dataTables_wrapper .dataTables_filter label,
 body.customers:not(.customers_login) .dataTables_wrapper .dataTables_info {
-    color: #94a3b8 !important;
+    color: #ffffff !important;
 }
 
 body.customers:not(.customers_login) .dataTables_wrapper .dataTables_filter input,
@@ -449,7 +452,7 @@ body.customers:not(.customers_login) .pagination > li > a,
 body.customers:not(.customers_login) .pagination > li > span {
     background: rgba(255, 255, 255, 0.06) !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    color: #cbd5e1 !important;
+    color: #ffffff !important;
     border-radius: 8px !important;
     margin: 0 2px;
 }
@@ -466,7 +469,7 @@ body.customers:not(.customers_login) .pagination > .active > span {
    -------------------------------------------------------------------------- */
 body.customers:not(.customers_login) label,
 body.customers:not(.customers_login) .control-label {
-    color: #cbd5e1 !important;
+    color: #ffffff !important;
 }
 
 body.customers:not(.customers_login) .form-control,
@@ -504,7 +507,7 @@ body.customers:not(.customers_login) .bootstrap-select .dropdown-menu {
 }
 
 body.customers:not(.customers_login) .bootstrap-select .dropdown-menu li a {
-    color: #e2e8f0 !important;
+    color: #ffffff !important;
 }
 
 body.customers:not(.customers_login) .bootstrap-select .dropdown-menu li a:hover,
@@ -550,7 +553,7 @@ body.customers:not(.customers_login) .btn-info {
 body.customers:not(.customers_login) .btn-default {
     background: rgba(255, 255, 255, 0.08) !important;
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    color: #e2e8f0 !important;
+    color: #ffffff !important;
     border-radius: 10px !important;
 }
 
@@ -567,7 +570,7 @@ body.customers:not(.customers_login) .nav-tabs {
 }
 
 body.customers:not(.customers_login) .nav-tabs > li > a {
-    color: #94a3b8 !important;
+    color: #ffffff !important;
     border-radius: 10px 10px 0 0 !important;
 }
 
@@ -584,7 +587,7 @@ body.customers:not(.customers_login) .modal-content {
     background: #13182e !important;
     border: 1px solid rgba(168, 85, 247, 0.35) !important;
     border-radius: 18px !important;
-    color: #e2e8f0 !important;
+    color: #ffffff !important;
 }
 
 body.customers:not(.customers_login) .modal-header,
@@ -596,7 +599,7 @@ body.customers:not(.customers_login):not(.viewinvoice):not(.viewestimate):not(.v
     background: rgba(10, 14, 28, 0.75) !important;
     backdrop-filter: blur(12px);
     border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-    color: #94a3b8 !important;
+    color: #ffffff !important;
     margin-top: auto;
 }
 
@@ -649,7 +652,7 @@ body.customers:not(.customers_login) .kb-search input[type="search"].kb-search-i
 }
 
 body.customers:not(.customers_login) .kb-search input[type="search"].kb-search-input::placeholder {
-    color: #94a3b8 !important;
+    color: #ffffff !important;
 }
 
 body.customers:not(.customers_login) .kb-search input[type="search"].kb-search-input:focus {
