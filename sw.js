@@ -1,13 +1,14 @@
 /**
  * BEETRX CRM - Progressive Web App Service Worker
- * Version: 3.0.0
+ * Version: 4.0.0
  */
 
-const CACHE_NAME = 'beetrx-pwa-v3';
+const CACHE_NAME = 'beetrx-pwa-v4';
 const OFFLINE_URL = './offline.html';
 
 const PRECACHE_ASSETS = [
   './manifest.json',
+  './client-manifest.json',
   './offline.html',
   './uploads/company/logo.png',
   './uploads/company/logo-dark.png',

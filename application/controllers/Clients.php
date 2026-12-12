@@ -651,6 +651,145 @@ class Clients extends ClientsController
         $this->layout();
     }
 
+    public function export_tickets($format = 'pdf')
+    {
+        if (!has_contact_permission('support')) {
+            set_alert('warning', _l('access_denied'));
+            redirect(site_url());
+        }
+
+        $where = db_prefix() . 'tickets.userid=' . get_client_user_id();
+        if (!can_logged_in_contact_view_all_tickets()) {
+            $where .= ' AND ' . db_prefix() . 'tickets.contactid=' . get_contact_user_id();
+        }
+
+        $tickets               = $this->tickets_model->get('', $where);
+        $show_submitter        = show_ticket_submitter_on_clients_area_table();
+        $show_services         = get_option('services') == 1;
+        $custom_fields         = get_custom_fields('tickets', ['show_on_client_portal' => 1]);
+
+        usort($tickets, function ($a, $b) {
+            return (int) $b['ticketid'] <=> (int) $a['ticketid'];
+        });
+
+        $headers = [
+            _l('clients_tickets_dt_number'),
+            _l('clients_tickets_dt_subject'),
+        ];
+        if ($show_submitter) {
+            $headers[] = _l('ticket_dt_submitter');
+        }
+        $headers[] = _l('clients_tickets_dt_department');
+        $headers[] = _l('project');
+        if ($show_services) {
+            $headers[] = _l('clients_tickets_dt_service');
+        }
+        $headers[] = _l('priority');
+        $headers[] = _l('clients_tickets_dt_status');
+        $headers[] = _l('clients_tickets_dt_last_reply');
+        foreach ($custom_fields as $field) {
+            $headers[] = $field['name'];
+        }
+
+        $rows = [];
+        foreach ($tickets as $ticket) {
+            $row = [
+                '#' . $ticket['ticketid'],
+                $ticket['subject'],
+            ];
+            if ($show_submitter) {
+                $row[] = trim(($ticket['user_firstname'] ?? '') . ' ' . ($ticket['user_lastname'] ?? ''));
+            }
+            $row[] = $ticket['department_name'] ?? '';
+            $row[] = $ticket['project_id'] != 0 ? get_project_name_by_id($ticket['project_id']) : '';
+            if ($show_services) {
+                $row[] = $ticket['service_name'] ?? '';
+            }
+            $row[] = ticket_priority_translate($ticket['priority']);
+            $row[] = [
+                'text'  => ticket_status_translate($ticket['ticketstatusid']),
+                'color' => !empty($ticket['statuscolor']) ? $ticket['statuscolor'] : '#475569',
+            ];
+            $row[] = $ticket['lastreply'] === null ? _l('client_no_reply') : _dt($ticket['lastreply']);
+            foreach ($custom_fields as $field) {
+                $row[] = get_custom_field_value($ticket['ticketid'], $field['id'], 'tickets');
+            }
+            $rows[] = $row;
+        }
+
+        $filename = 'support-tickets-' . date('Y-m-d');
+
+        if (strtolower($format) === 'excel') {
+            header('Content-Type: application/vnd.ms-excel; charset=utf-8');
+            header('Content-Disposition: attachment; filename="' . $filename . '.xls"');
+            header('Cache-Control: max-age=0');
+
+            echo '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body>';
+            echo '<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;">';
+            echo '<thead><tr>';
+            foreach ($headers as $h) {
+                echo '<th style="background-color:#1e293b;color:#ffffff;font-weight:bold;">' . e($h) . '</th>';
+            }
+            echo '</tr></thead><tbody>';
+            foreach ($rows as $row) {
+                echo '<tr>';
+                foreach ($row as $cell) {
+                    if (is_array($cell)) {
+                        echo '<td style="background-color:' . e($cell['color']) . ';color:#ffffff;font-weight:bold;">' . e($cell['text']) . '</td>';
+                    } else {
+                        echo '<td>' . e((string) $cell) . '</td>';
+                    }
+                }
+                echo '</tr>';
+            }
+            echo '</tbody></table></body></html>';
+            exit;
+        }
+
+        $pdf = new TCPDF('L', PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
+        $pdf->SetCreator(get_option('companyname'));
+        $pdf->SetAuthor(get_option('companyname'));
+        $pdf->SetTitle(_l('clients_tickets_heading'));
+        $pdf->setPrintHeader(false);
+        $pdf->setPrintFooter(true);
+        $pdf->SetMargins(10, 12, 10);
+        $pdf->SetAutoPageBreak(true, 15);
+        $fontName = get_option('pdf_font') ?: 'dejavusans';
+        $pdf->SetFont($fontName, '', 9);
+        $pdf->AddPage();
+
+        $html = '<h2 style="color:#0f172a;margin-bottom:4px;">' . e(get_option('companyname')) . ' - ' . e(_l('clients_tickets_heading')) . '</h2>';
+        $html .= '<p style="color:#475569;font-size:9px;margin-top:0;margin-bottom:12px;">Generated: ' . e(date('Y-m-d H:i')) . ' | Total Tickets: ' . count($rows) . '</p>';
+        $html .= '<table border="1" cellpadding="5" cellspacing="0" width="100%" style="border-collapse:collapse;font-size:8.5px;">';
+        $html .= '<thead><tr style="background-color:#1e293b;color:#ffffff;font-weight:bold;">';
+        foreach ($headers as $h) {
+            $html .= '<th>' . e($h) . '</th>';
+        }
+        $html .= '</tr></thead><tbody>';
+
+        if (empty($rows)) {
+            $html .= '<tr><td colspan="' . count($headers) . '" align="center">' . e(_l('no_tickets_found')) . '</td></tr>';
+        } else {
+            foreach ($rows as $idx => $row) {
+                $bg = ($idx % 2 === 1) ? '#f8fafc' : '#ffffff';
+                $html .= '<tr style="background-color:' . $bg . ';">';
+                foreach ($row as $cell) {
+                    if (is_array($cell)) {
+                        $html .= '<td style="color:' . e($cell['color']) . ';font-weight:bold;">' . e($cell['text']) . '</td>';
+                    } else {
+                        $html .= '<td style="color:#1e293b;">' . e((string) $cell) . '</td>';
+                    }
+                }
+                $html .= '</tr>';
+            }
+        }
+        $html .= '</tbody></table>';
+
+        $pdf->writeHTML($html, true, false, true, false, '');
+        $pdf->Output($filename . '.pdf', 'D');
+        exit;
+    }
+
     public function change_ticket_status()
     {
         if (has_contact_permission('support')) {

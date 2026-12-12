@@ -6,7 +6,7 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<!-- Progressive Web App (PWA) Meta & Manifest -->
-	<link rel="manifest" href="<?php echo base_url('manifest.json'); ?>">
+	<link rel="manifest" href="<?php echo base_url('client-manifest.json'); ?>">
 	<meta name="theme-color" content="#0b0d14">
 	<meta name="mobile-web-app-capable" content="yes">
 	<meta name="apple-mobile-web-app-capable" content="yes">

@@ -500,14 +500,30 @@ body.customers:not(.customers_login) .bootstrap-select > .dropdown-toggle {
     border-radius: 10px !important;
 }
 
-body.customers:not(.customers_login) .bootstrap-select .dropdown-menu {
+body.customers:not(.customers_login) .bootstrap-select > .dropdown-menu {
     background: #141932 !important;
     border: 1px solid rgba(168, 85, 247, 0.35) !important;
     border-radius: 12px !important;
+    padding: 6px 0 !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65) !important;
+}
+
+body.customers:not(.customers_login) .bootstrap-select .dropdown-menu.inner {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 body.customers:not(.customers_login) .bootstrap-select .dropdown-menu li a {
     color: #ffffff !important;
+    padding: 8px 14px !important;
+}
+
+body.customers:not(.customers_login) .bootstrap-select .dropdown-menu li a span.text:empty {
+    display: none;
 }
 
 body.customers:not(.customers_login) .bootstrap-select .dropdown-menu li a:hover,
@@ -548,6 +564,24 @@ body.customers:not(.customers_login) .btn-info {
     border: none !important;
     color: #ffffff !important;
     border-radius: 10px !important;
+}
+
+body.customers:not(.customers_login) .btn-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #ec4899 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.3);
+    transition: all 0.25s ease;
+}
+
+body.customers:not(.customers_login) .btn-danger:hover,
+body.customers:not(.customers_login) .btn-danger:focus {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(239, 68, 68, 0.45) !important;
+    color: #ffffff !important;
 }
 
 body.customers:not(.customers_login) .btn-default {

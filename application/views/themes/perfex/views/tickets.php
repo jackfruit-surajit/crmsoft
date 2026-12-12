@@ -22,14 +22,24 @@
     <?php } ?>
 </dl>
 
-<div class="tw-flex tw-items-center tw-justify-between tw-mb-3">
+<div class="tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-2 tw-mb-3">
     <h4 class="tw-my-0 tw-font-semibold tw-text-lg tw-text-white-700 section-heading section-heading-tickets">
         <?php echo _l('clients_tickets_heading'); ?>
     </h4>
-    <a href="<?php echo site_url('clients/open_ticket'); ?>" class="btn btn-primary new-ticket">
-        <i class="fa-regular fa-plus tw-mr-1"></i>
-        <?php echo _l('clients_ticket_open_subject'); ?>
-    </a>
+    <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-2">
+        <a href="<?php echo site_url('clients/export_tickets/excel'); ?>" class="btn btn-success">
+            <i class="fa-regular fa-file-excel tw-mr-1"></i>
+            Excel
+        </a>
+        <a href="<?php echo site_url('clients/export_tickets/pdf'); ?>" class="btn btn-danger">
+            <i class="fa-regular fa-file-pdf tw-mr-1"></i>
+            PDF
+        </a>
+        <a href="<?php echo site_url('clients/open_ticket'); ?>" class="btn btn-primary new-ticket">
+            <i class="fa-regular fa-plus tw-mr-1"></i>
+            <?php echo _l('clients_ticket_open_subject'); ?>
+        </a>
+    </div>
 </div>
 
 <div class="panel_s">
