@@ -61,6 +61,10 @@ function whatsapp_module_activation_hook()
         'whatsapp_notify_ticket_created'  => '1',
         'whatsapp_tpl_ticket_created'     => "Hello {client_name},\nYour support ticket #{ticket_id} ({ticket_subject}) has been created. Our team will respond shortly.\nTrack here: {link}\n- {company_name}",
 
+        'whatsapp_notify_admin_ticket_created' => '1',
+        'whatsapp_admin_phone'                 => '',
+        'whatsapp_tpl_admin_ticket_created'    => "New Support Ticket #{ticket_id}!\nClient: {client_name}\nSubject: {ticket_subject}\nDepartment: {department}\nPriority: {priority}\nView: {admin_link}",
+
         'whatsapp_notify_ticket_reply'    => '1',
         'whatsapp_tpl_ticket_reply'       => "Hello {client_name},\nOur support team has replied to your ticket #{ticket_id} ({ticket_subject}).\nView reply: {link}\n- {company_name}",
 
@@ -313,11 +317,38 @@ function whatsapp_hook_contract_added($contractId)
     ]);
 }
 
+function whatsapp_get_admin_phones()
+{
+    $custom = trim((string) get_option('whatsapp_admin_phone'));
+    if ($custom !== '') {
+        $list = array_filter(array_map('trim', explode(',', $custom)));
+        if (!empty($list)) {
+            return array_values(array_unique($list));
+        }
+    }
+
+    $CI = &get_instance();
+    $rows = $CI->db->select('phonenumber')
+        ->where('admin', 1)
+        ->where('active', 1)
+        ->where('phonenumber !=', '')
+        ->where('phonenumber IS NOT NULL', null, false)
+        ->get(db_prefix() . 'staff')
+        ->result_array();
+
+    $phones = [];
+    foreach ($rows as $row) {
+        $p = trim((string) ($row['phonenumber'] ?? ''));
+        if ($p !== '') {
+            $phones[] = $p;
+        }
+    }
+
+    return array_values(array_unique($phones));
+}
+
 function whatsapp_hook_ticket_created($ticketId)
 {
-    if (get_option('whatsapp_notify_ticket_created') != '1') {
-        return;
-    }
     $client = whatsapp_client();
     if (!$client->is_configured()) {
         return;
@@ -331,22 +362,50 @@ function whatsapp_hook_ticket_created($ticketId)
     }
 
     $info = whatsapp_get_client_contact_info($ticket->userid, $ticket->contactid);
-    if ($info['phone'] === '') {
-        return;
+
+    // 1. Notify Client
+    if (get_option('whatsapp_notify_ticket_created') == '1' && $info['phone'] !== '') {
+        $msg = whatsapp_render_template(get_option('whatsapp_tpl_ticket_created'), [
+            'client_name'    => $info['name'],
+            'ticket_id'      => $ticket->ticketid,
+            'ticket_subject' => $ticket->subject,
+            'link'           => site_url('clients/ticket/' . $ticket->ticketid),
+            'company_name'   => get_option('companyname'),
+        ]);
+
+        $client->send_text($info['phone'], $msg, [
+            'rel_type' => 'ticket',
+            'rel_id'   => $ticket->ticketid,
+        ]);
     }
 
-    $msg = whatsapp_render_template(get_option('whatsapp_tpl_ticket_created'), [
-        'client_name'    => $info['name'],
-        'ticket_id'      => $ticket->ticketid,
-        'ticket_subject' => $ticket->subject,
-        'link'           => site_url('clients/ticket/' . $ticket->ticketid),
-        'company_name'   => get_option('companyname'),
-    ]);
+    // 2. Notify Admin when a user/client creates a ticket
+    if (get_option('whatsapp_notify_admin_ticket_created') == '1' && empty($ticket->admin)) {
+        $adminPhones = whatsapp_get_admin_phones();
+        if (!empty($adminPhones)) {
+            $tpl = get_option('whatsapp_tpl_admin_ticket_created');
+            if (trim((string) $tpl) === '') {
+                $tpl = "New Support Ticket #{ticket_id}!\nClient: {client_name}\nSubject: {ticket_subject}\nDepartment: {department}\nPriority: {priority}\nView: {admin_link}";
+            }
 
-    $client->send_text($info['phone'], $msg, [
-        'rel_type' => 'ticket',
-        'rel_id'   => $ticket->ticketid,
-    ]);
+            $adminMsg = whatsapp_render_template($tpl, [
+                'client_name'    => $info['name'],
+                'ticket_id'      => $ticket->ticketid,
+                'ticket_subject' => $ticket->subject,
+                'department'     => $ticket->department_name ?? '-',
+                'priority'       => function_exists('ticket_priority_translate') ? ticket_priority_translate($ticket->priority) : ($ticket->priority_name ?? $ticket->priority),
+                'admin_link'     => admin_url('tickets/ticket/' . $ticket->ticketid),
+                'company_name'   => get_option('companyname'),
+            ]);
+
+            foreach ($adminPhones as $adminPhone) {
+                $client->send_text($adminPhone, $adminMsg, [
+                    'rel_type' => 'admin_ticket',
+                    'rel_id'   => $ticket->ticketid,
+                ]);
+            }
+        }
+    }
 }
 
 function whatsapp_hook_ticket_reply($payload)

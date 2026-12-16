@@ -2550,3 +2550,121 @@ ul.search-history,
     color: #f8fafc !important;
     background: transparent !important;
 }
+
+/* --------------------------------------------------------------------------
+   16. GLOBAL ADMIN HEADINGS, NEUTRAL TEXTS & TABLE STATE ROWS (admin/modules, etc.)
+   -------------------------------------------------------------------------- */
+.admin #wrapper .content h1,
+.admin #wrapper .content h2,
+.admin #wrapper .content h3,
+.admin #wrapper .content h4,
+.admin #wrapper .tw-text-neutral-900,
+.admin #wrapper .tw-text-neutral-800 {
+    color: #ffffff !important;
+}
+
+.admin #wrapper .tw-text-neutral-600,
+.admin #wrapper .tw-text-neutral-500,
+.admin #wrapper .tw-text-neutral-600 p,
+.admin #wrapper .tw-text-neutral-500 p {
+    color: #cbd5e1 !important;
+}
+
+.admin .table > tbody > tr.info > td,
+.admin .table > tbody > tr.info > th {
+    background-color: rgba(56, 189, 248, 0.12) !important;
+    color: #e2e8f0 !important;
+}
+
+.admin .table > tbody > tr.warning > td,
+.admin .table > tbody > tr.warning > th {
+    background-color: rgba(245, 158, 11, 0.14) !important;
+    color: #fde68a !important;
+}
+
+/* --------------------------------------------------------------------------
+   17. EMAIL TEMPLATES HEADINGS & BORDERED TABLES (admin/emails)
+   -------------------------------------------------------------------------- */
+.admin .email-template-heading,
+.email-templates .email-template-heading {
+    background-color: #0e1017 !important;
+    color: #ffd700 !important;
+    border: 1px solid rgba(212, 175, 55, 0.35) !important;
+    padding: 12px 16px !important;
+    border-radius: 8px 8px 0 0 !important;
+}
+
+.admin .email-template-heading a,
+.admin .email-template-heading a small,
+.email-templates .email-template-heading a,
+.email-templates .email-template-heading a small {
+    color: #f5d77f !important;
+}
+
+.admin .email-template-heading a:hover,
+.admin .email-template-heading a:hover small {
+    color: #ffffff !important;
+}
+
+.admin .table thead th span,
+.admin table.dataTable thead th span {
+    color: #f5d77f !important;
+}
+
+.admin .table-bordered,
+.admin .table-bordered > thead > tr > th,
+.admin .table-bordered > tbody > tr > td {
+    border-color: rgba(212, 175, 55, 0.2) !important;
+}
+
+/* --------------------------------------------------------------------------
+   18. THEME STYLE PAGE (admin/theme_style) & PILL TABS
+   -------------------------------------------------------------------------- */
+.admin .navbar-pills-flat > li > a {
+    background-color: #141722 !important;
+    color: #e2e8f0 !important;
+    border: 1px solid rgba(212, 175, 55, 0.2) !important;
+    margin-bottom: 4px !important;
+    border-radius: 8px !important;
+}
+
+.admin .navbar-pills-flat > li > a:hover,
+.admin .navbar-pills-flat > li.active > a,
+.admin .navbar-pills-flat > li.active > a:hover,
+.admin .navbar-pills-flat > li.active > a:focus {
+    background: var(--gold-gradient) !important;
+    color: #0b0d11 !important;
+    font-weight: 700 !important;
+    border-color: #ffd700 !important;
+}
+
+.admin .panel-body.pickers label,
+.admin .panel-body.pickers .bold,
+.admin .panel-body.pickers p {
+    color: #ffffff !important;
+}
+
+.admin .panel-body.pickers .input-group-addon {
+    background-color: #0e1017 !important;
+    border: 1px solid rgba(212, 175, 55, 0.3) !important;
+    color: #f8fafc !important;
+}
+
+/* --------------------------------------------------------------------------
+   19. SUBSCRIPTION FORM & TAILWIND LIGHT BOXES (tw-bg-neutral-50 / 100)
+   -------------------------------------------------------------------------- */
+.admin #wrapper div.tw-bg-neutral-50,
+.admin #wrapper div.tw-bg-neutral-100,
+.admin #wrapper .panel_s .tw-bg-neutral-50,
+.admin #wrapper .panel_s .tw-bg-neutral-100,
+.admin #subscriptionForm .tw-bg-neutral-50 {
+    background-color: #0e1017 !important;
+    border-color: rgba(212, 175, 55, 0.28) !important;
+    color: #e2e8f0 !important;
+}
+
+.admin #subscriptionForm label,
+.admin #subscriptionForm .control-label,
+.admin #subscriptionForm i.fa-circle-question {
+    color: #ffffff !important;
+}

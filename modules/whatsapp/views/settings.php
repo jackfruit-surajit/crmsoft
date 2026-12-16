@@ -48,8 +48,13 @@
 <?php echo render_textarea('settings[whatsapp_tpl_contract_added]', 'Contract Created Template', get_option('whatsapp_tpl_contract_added'), ['rows' => 3]); ?>
 <hr />
 
-<?php render_yes_no_option('whatsapp_notify_ticket_created', 'Auto-send WhatsApp when Support Ticket is Created'); ?>
-<?php echo render_textarea('settings[whatsapp_tpl_ticket_created]', 'Ticket Created Template', get_option('whatsapp_tpl_ticket_created'), ['rows' => 3]); ?>
+<?php render_yes_no_option('whatsapp_notify_ticket_created', 'Auto-send WhatsApp to Client when Support Ticket is Created'); ?>
+<?php echo render_textarea('settings[whatsapp_tpl_ticket_created]', 'Ticket Created Template (Client)', get_option('whatsapp_tpl_ticket_created'), ['rows' => 3]); ?>
+<hr />
+
+<?php render_yes_no_option('whatsapp_notify_admin_ticket_created', 'Auto-send WhatsApp to Admin when User Creates a Ticket'); ?>
+<?php echo render_input('settings[whatsapp_admin_phone]', 'Admin WhatsApp Phone(s) (comma-separated, leave blank to use active Admin staff phone)', get_option('whatsapp_admin_phone')); ?>
+<?php echo render_textarea('settings[whatsapp_tpl_admin_ticket_created]', 'Admin Ticket Alert Template ({department}, {priority}, {admin_link})', get_option('whatsapp_tpl_admin_ticket_created'), ['rows' => 4]); ?>
 <hr />
 
 <?php render_yes_no_option('whatsapp_notify_ticket_reply', 'Auto-send WhatsApp when Staff Replies to Ticket'); ?>
