@@ -2470,3 +2470,83 @@ ul.search-history,
 .tw-text-neutral-700 {
     color: #ffffff !important;
 }
+
+/* --------------------------------------------------------------------------
+   15. TASK VIEW MODAL (.task-modal-single) DARK & GOLD THEME
+   -------------------------------------------------------------------------- */
+.admin .task-modal-single .modal-body,
+.task-modal-single .modal-body {
+    background-color: #141722 !important;
+    color: #e2e8f0 !important;
+}
+
+.admin .task-modal-single .task-single-col-left,
+.task-modal-single .task-single-col-left {
+    background-color: #141722 !important;
+    color: #e2e8f0 !important;
+    border-right: 1px solid rgba(212, 175, 55, 0.18) !important;
+}
+
+.admin .task-modal-single .task-single-col-right,
+.task-modal-single .task-single-col-right {
+    background-color: #0f121c !important;
+    color: #e2e8f0 !important;
+}
+
+.admin .task-modal-single .task-single-related-wrapper,
+.admin .task-modal-single .task-info-heading,
+.admin .task-modal-single h1,
+.admin .task-modal-single h2,
+.admin .task-modal-single h3,
+.admin .task-modal-single h4,
+.admin .task-modal-single h5,
+.admin .task-modal-single h6,
+.admin .task-modal-single .bold,
+.admin .task-modal-single strong {
+    color: #ffffff !important;
+}
+
+.admin .task-modal-single .tc-content,
+.admin .task-modal-single .tc-content *,
+.admin .task-modal-single .comment-content,
+.admin .task-modal-single .comment-content *,
+.admin .task-modal-single p,
+.admin .task-modal-single .task-info,
+.admin .task-modal-single .task-info span:not(.label):not(.badge) {
+    color: #e2e8f0 !important;
+}
+
+.admin .task-modal-single .text-muted,
+.admin .task-modal-single .tw-text-neutral-500,
+.admin .task-modal-single .tw-text-neutral-600 {
+    color: #94a3b8 !important;
+}
+
+.admin .task-modal-single a:not(.btn):not(.label):not(.badge):not(.dropdown-toggle) {
+    color: #f5d77f !important;
+}
+
+.admin .task-modal-single a:not(.btn):not(.label):not(.badge):not(.dropdown-toggle):hover {
+    color: #ffd700 !important;
+}
+
+.admin .task-modal-single .task-comment.highlight-bg {
+    background-color: rgba(212, 175, 55, 0.1) !important;
+    border: 1px solid rgba(212, 175, 55, 0.25) !important;
+}
+
+.admin .task-modal-single hr,
+.admin .task-modal-single .task-info-separator {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.admin .task-modal-single ul.tagit {
+    background-color: #0c0e14 !important;
+    border: 1px solid rgba(212, 175, 55, 0.25) !important;
+    color: #f8fafc !important;
+}
+
+.admin .task-modal-single ul.tagit input[type="text"] {
+    color: #f8fafc !important;
+    background: transparent !important;
+}
