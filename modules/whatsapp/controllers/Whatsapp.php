@@ -7,7 +7,7 @@ class Whatsapp extends AdminController
     public function __construct()
     {
         parent::__construct();
-        if (!is_staff_member()) {
+        if (!is_admin()) {
             access_denied('whatsapp');
         }
     }

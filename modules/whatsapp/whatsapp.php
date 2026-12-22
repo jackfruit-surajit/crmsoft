@@ -90,16 +90,14 @@ function whatsapp_module_init()
 {
     $CI = &get_instance();
 
-    if (is_staff_member()) {
+    if (is_admin()) {
         $CI->app_menu->add_sidebar_menu_item('whatsapp', [
             'name'     => 'WhatsApp',
             'href'     => admin_url('whatsapp'),
             'icon'     => 'fa-brands fa-whatsapp',
             'position' => 35,
         ]);
-    }
 
-    if (is_admin() || staff_can('view', 'settings')) {
         $CI->app_tabs->add_settings_tab('whatsapp', [
             'name'     => 'WhatsApp',
             'view'     => 'whatsapp/settings',
