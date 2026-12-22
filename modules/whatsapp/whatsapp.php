@@ -101,7 +101,7 @@ function whatsapp_module_init()
 
     if (is_admin() || staff_can('view', 'settings')) {
         $CI->app_tabs->add_settings_tab('whatsapp', [
-            'name'     => 'WhatsApp (DialText)',
+            'name'     => 'WhatsApp',
             'view'     => 'whatsapp/settings',
             'position' => 65,
             'icon'     => 'fa-brands fa-whatsapp',

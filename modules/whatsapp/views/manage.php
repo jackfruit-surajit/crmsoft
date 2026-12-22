@@ -8,10 +8,10 @@
                     <div>
                         <h4 class="tw-my-0 tw-font-semibold tw-text-lg tw-text-white">
                             <i class="fa-brands fa-whatsapp tw-mr-2" style="color:#25D366;"></i>
-                            DialText WhatsApp Messaging
+                            WhatsApp Messaging
                         </h4>
                         <p class="tw-text-sm tw-mb-0" style="color:#94a3b8;">
-                            Send instant text, image, PDF documents or schedule WhatsApp messages via wapi.dialtext.com
+                            Send instant text, image, PDF documents or schedule WhatsApp messages
                         </p>
                     </div>
                     <div class="tw-flex tw-gap-2">

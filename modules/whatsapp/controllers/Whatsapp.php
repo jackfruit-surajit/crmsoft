@@ -26,7 +26,7 @@ class Whatsapp extends AdminController
             ? (int) $this->db->where('status', 'failed')->count_all_results($table)
             : 0;
 
-        $data['title'] = 'WhatsApp Messaging (DialText)';
+        $data['title'] = 'WhatsApp Messaging';
         $this->load->view('whatsapp/manage', $data);
     }
 

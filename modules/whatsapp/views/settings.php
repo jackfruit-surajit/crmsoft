@@ -2,14 +2,14 @@
 
 <h4 class="tw-mt-0 tw-font-semibold">
     <i class="fa-brands fa-whatsapp tw-mr-1" style="color:#25D366;"></i>
-    DialText WhatsApp API Configuration
+    WhatsApp API Configuration
 </h4>
 <hr />
 
 <?php render_yes_no_option('whatsapp_enabled', 'Enable WhatsApp Integration'); ?>
 <hr />
 
-<?php echo render_input('settings[whatsapp_api_url]', 'API Base URL', get_option('whatsapp_api_url') ?: 'https://wapi.dialtext.com/'); ?>
+<!-- <?php echo render_input('settings[whatsapp_api_url]', 'API Base URL', get_option('whatsapp_api_url') ?: 'https://wapi.dialtext.com/'); ?> -->
 <?php echo render_input('settings[whatsapp_auth_key]', 'AUTH_KEY', get_option('whatsapp_auth_key')); ?>
 <?php echo render_input('settings[whatsapp_instance_id]', 'Instance ID', get_option('whatsapp_instance_id')); ?>
 <?php echo render_input('settings[whatsapp_default_country_code]', 'Default Country Code (digits only, e.g. 971 for UAE)', get_option('whatsapp_default_country_code') ?: '971'); ?>
@@ -17,7 +17,7 @@
 <?php render_yes_no_option('whatsapp_qr_check', 'Use QR Scan Check Endpoint (IfQRScanSendMessage.php)', 'When enabled, messages are only sent if the WhatsApp QR session is scanned.'); ?>
 
 <hr />
-<h4 class="tw-font-semibold">Test DialText WhatsApp Connection</h4>
+<h4 class="tw-font-semibold">Test WhatsApp Connection</h4>
 <div class="form-group">
     <div class="input-group">
         <input type="text" id="wa_test_phone" class="form-control" placeholder="Enter phone with country code (e.g. 971501234567)" data-ays-ignore="true">
