@@ -79,6 +79,8 @@ function whatsapp_module_activation_hook()
 
         'whatsapp_notify_task_comment'          => '1',
         'whatsapp_tpl_task_comment'             => "New Comment on Task #{task_id} ({task_name})\nBy: {comment_by}\nComment: {comment}\nView: {task_link}\n- {company_name}",
+
+        'whatsapp_notify_all_emails'            => '1',
     ];
 
     foreach ($defaults as $name => $val) {
@@ -96,6 +98,7 @@ hooks()->add_action('after_ticket_reply_added', 'whatsapp_hook_ticket_reply');
 hooks()->add_action('lead_created', 'whatsapp_hook_lead_created');
 hooks()->add_action('after_add_task', 'whatsapp_hook_task_created');
 hooks()->add_action('task_comment_added', 'whatsapp_hook_task_comment_added');
+hooks()->add_filter('before_email_template_send', 'whatsapp_hook_before_email_send');
 
 function whatsapp_module_init()
 {
@@ -683,4 +686,138 @@ function whatsapp_hook_task_comment_added($payload)
             $sentPhones[] = $formattedAdmin;
         }
     }
+}
+
+/**
+ * Resolve recipient phone number from an email address across Staff, Contacts/Clients, and Leads.
+ */
+function whatsapp_resolve_phone_by_email($email)
+{
+    $email = trim((string) $email);
+    if ($email === '') {
+        return '';
+    }
+
+    $CI = &get_instance();
+
+    // 1. Check Staff
+    $staff = $CI->db->select('phonenumber')
+        ->where('email', $email)
+        ->get(db_prefix() . 'staff')
+        ->row();
+    if ($staff && !empty($staff->phonenumber)) {
+        return trim((string) $staff->phonenumber);
+    }
+
+    // 2. Check Client Contacts (with fallback to Client company phone)
+    $contact = $CI->db->select('userid, phonenumber')
+        ->where('email', $email)
+        ->get(db_prefix() . 'contacts')
+        ->row();
+    if ($contact) {
+        if (!empty($contact->phonenumber)) {
+            return trim((string) $contact->phonenumber);
+        }
+        if (!empty($contact->userid)) {
+            $clientRow = $CI->db->select('phonenumber')
+                ->where('userid', $contact->userid)
+                ->get(db_prefix() . 'clients')
+                ->row();
+            if ($clientRow && !empty($clientRow->phonenumber)) {
+                return trim((string) $clientRow->phonenumber);
+            }
+        }
+    }
+
+    // 3. Check Leads
+    $lead = $CI->db->select('phonenumber')
+        ->where('email', $email)
+        ->order_by('id', 'DESC')
+        ->get(db_prefix() . 'leads')
+        ->row();
+    if ($lead && !empty($lead->phonenumber)) {
+        return trim((string) $lead->phonenumber);
+    }
+
+    return '';
+}
+
+/**
+ * Universal Email-to-WhatsApp bridge: mirrors all CRM email notifications to WhatsApp.
+ */
+function whatsapp_hook_before_email_send($hookData)
+{
+    if (get_option('whatsapp_notify_all_emails') != '1') {
+        return $hookData;
+    }
+
+    $client = whatsapp_client();
+    if (!$client->is_configured()) {
+        return $hookData;
+    }
+
+    $template = $hookData['template'] ?? null;
+    $email    = $hookData['email'] ?? '';
+    if (!$template || empty($email)) {
+        return $hookData;
+    }
+
+    $slug = $template->slug ?? '';
+
+    // Skip slugs already handled by dedicated rich-template WhatsApp hooks (when enabled)
+    $dedicatedMap = [
+        'invoice-send-to-client'        => 'whatsapp_notify_invoice_sent',
+        'invoice-payment-recorded'      => 'whatsapp_notify_payment',
+        'estimate-send-to-client'       => 'whatsapp_notify_estimate_sent',
+        'contract-send-to-client'       => 'whatsapp_notify_contract_added',
+        'new-ticket-opened-to-admin'    => 'whatsapp_notify_admin_ticket_created',
+        'new-ticket-created-to-client'  => 'whatsapp_notify_ticket_created',
+        'ticket-reply-to-client'        => 'whatsapp_notify_ticket_reply',
+        'task-added-as-assignee'        => 'whatsapp_notify_task_created_assignee',
+        'task-new-comment-to-staff'     => 'whatsapp_notify_task_comment',
+        'task-new-comment-to-customer'  => 'whatsapp_notify_task_comment',
+    ];
+    if ($slug !== '' && isset($dedicatedMap[$slug]) && get_option($dedicatedMap[$slug]) == '1') {
+        return $hookData;
+    }
+
+    $phone = whatsapp_resolve_phone_by_email($email);
+    if ($phone === '') {
+        return $hookData;
+    }
+
+    // Deduplicate within the same request for same phone + slug
+    static $dispatched = [];
+    $key = $client->format_phone($phone) . '|' . $slug;
+    if (isset($dispatched[$key])) {
+        return $hookData;
+    }
+    $dispatched[$key] = true;
+
+    $rawBody = (string) ($template->message ?? '');
+    $header  = (string) get_option('email_header');
+    $footer  = (string) get_option('email_footer');
+    if ($header !== '') {
+        $rawBody = str_replace($header, '', $rawBody);
+    }
+    if ($footer !== '') {
+        $rawBody = str_replace($footer, '', $rawBody);
+    }
+
+    $rawBody = preg_replace('/<\s*(br|\/p|\/div|\/li|\/tr|\/h[1-6])\b[^>]*>/i', "\n", $rawBody);
+    $cleanBody = trim(html_entity_decode(strip_tags($rawBody), ENT_QUOTES, 'UTF-8'));
+    $cleanBody = preg_replace("/[ \t]+/", ' ', $cleanBody);
+    $cleanBody = preg_replace("/\n{3,}/", "\n\n", $cleanBody);
+
+    $subject = trim(html_entity_decode(strip_tags((string) ($template->subject ?? '')), ENT_QUOTES, 'UTF-8'));
+    $waMessage = ($subject !== '' ? '*' . $subject . "*\n\n" : '') . mb_strimwidth($cleanBody, 0, 900, '...');
+
+    if (trim($waMessage) !== '') {
+        $client->send_text($phone, $waMessage, [
+            'rel_type' => 'email_' . ($slug !== '' ? substr($slug, 0, 32) : 'sync'),
+            'rel_id'   => null,
+        ]);
+    }
+
+    return $hookData;
 }

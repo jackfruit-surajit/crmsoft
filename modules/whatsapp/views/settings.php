@@ -75,6 +75,9 @@
 
 <?php render_yes_no_option('whatsapp_notify_task_comment', 'Auto-send WhatsApp to Assignees & Admin when Task Comment is Added'); ?>
 <?php echo render_textarea('settings[whatsapp_tpl_task_comment]', 'Task Comment Template ({task_id}, {task_name}, {comment_by}, {comment}, {task_link})', get_option('whatsapp_tpl_task_comment'), ['rows' => 4]); ?>
+<hr />
+
+<?php render_yes_no_option('whatsapp_notify_all_emails', 'Auto-sync ALL Other CRM Email Notifications to WhatsApp (Projects, Proposals, Credit Notes, Staff, Clients, Subscriptions, Reminders, etc.)'); ?>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {

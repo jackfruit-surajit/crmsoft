@@ -756,8 +756,13 @@ body.page-small.show-sidebar #wrapper,
 .admin .table-striped > tbody > tr:nth-of-type(odd) {
     background-color: rgba(255, 255, 255, 0.02) !important;
 }
-.admin .table tbody tr:hover td {
-    background-color: rgba(212, 175, 55, 0.08) !important;
+.admin .table tbody tr:hover,
+.admin .table tbody tr:hover td,
+.admin .table-hover > tbody > tr:hover,
+.admin .table-hover > tbody > tr:hover > td,
+.admin .table-hover > tbody > tr:hover > th {
+    background-color: rgba(212, 175, 55, 0.12) !important;
+    color: #ffffff !important;
 }
 
 /* DataTables pagination & controls */
