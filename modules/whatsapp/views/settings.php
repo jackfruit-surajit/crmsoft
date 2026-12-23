@@ -63,6 +63,18 @@
 
 <?php render_yes_no_option('whatsapp_notify_lead_created', 'Auto-send WhatsApp Welcome Message to New Leads'); ?>
 <?php echo render_textarea('settings[whatsapp_tpl_lead_created]', 'New Lead Welcome Template', get_option('whatsapp_tpl_lead_created'), ['rows' => 3]); ?>
+<hr />
+
+<?php render_yes_no_option('whatsapp_notify_task_created_assignee', 'Auto-send WhatsApp to Task Assignees when Task is Created'); ?>
+<?php echo render_textarea('settings[whatsapp_tpl_task_created_assignee]', 'Task Created Template (Assignees: {staff_name}, {task_id}, {task_name}, {start_date}, {due_date}, {priority}, {task_link})', get_option('whatsapp_tpl_task_created_assignee'), ['rows' => 4]); ?>
+<hr />
+
+<?php render_yes_no_option('whatsapp_notify_task_created_admin', 'Auto-send WhatsApp to Admin when Task is Created'); ?>
+<?php echo render_textarea('settings[whatsapp_tpl_task_created_admin]', 'Task Created Template (Admin: {task_id}, {task_name}, {assignees}, {start_date}, {due_date}, {priority}, {task_link})', get_option('whatsapp_tpl_task_created_admin'), ['rows' => 4]); ?>
+<hr />
+
+<?php render_yes_no_option('whatsapp_notify_task_comment', 'Auto-send WhatsApp to Assignees & Admin when Task Comment is Added'); ?>
+<?php echo render_textarea('settings[whatsapp_tpl_task_comment]', 'Task Comment Template ({task_id}, {task_name}, {comment_by}, {comment}, {task_link})', get_option('whatsapp_tpl_task_comment'), ['rows' => 4]); ?>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
