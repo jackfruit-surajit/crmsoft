@@ -104,7 +104,7 @@
                         </div>
 
                         <div class="table-responsive">
-                            <table class="table dt-table table-hover">
+                            <table id="wa-logs-table" class="table dt-table table-hover" data-order-col="4" data-order-type="desc">
                                 <thead>
                                     <tr>
                                         <th>Phone</th>
@@ -134,7 +134,7 @@
                                                 <span class="label label-danger" data-toggle="tooltip" title="<?php echo e($log['response']); ?>">Failed</span>
                                             <?php } ?>
                                         </td>
-                                        <td><?php echo e(_dt($log['created_at'])); ?></td>
+                                        <td data-order="<?php echo e($log['created_at']); ?>"><?php echo e(_dt($log['created_at'])); ?></td>
                                     </tr>
                                     <?php } ?>
                                 </tbody>
@@ -162,6 +162,12 @@ $(function() {
     }
     $('#message_type').on('change', toggleWaFields);
     toggleWaFields();
+
+    setTimeout(function() {
+        if ($.fn.DataTable && $.fn.DataTable.isDataTable('#wa-logs-table')) {
+            $('#wa-logs-table').DataTable().page.len(10).draw();
+        }
+    }, 100);
 });
 </script>
 </body>

@@ -88,6 +88,26 @@ function whatsapp_module_activation_hook()
     }
 }
 
+function whatsapp_ensure_runtime_options()
+{
+    if (get_option('whatsapp_notify_task_comment') === '') {
+        add_option('whatsapp_notify_task_created_assignee', '1');
+        add_option('whatsapp_tpl_task_created_assignee', "Hello {staff_name},\nA new task #{task_id} ({task_name}) has been assigned to you.\nStart: {start_date} | Due: {due_date}\nPriority: {priority}\nView: {task_link}\n- {company_name}");
+        add_option('whatsapp_notify_task_created_admin', '1');
+        add_option('whatsapp_tpl_task_created_admin', "New Task Created #{task_id}!\nTask: {task_name}\nAssigned to: {assignees}\nStart: {start_date} | Due: {due_date}\nPriority: {priority}\nView: {task_link}");
+        add_option('whatsapp_notify_task_comment', '1');
+        add_option('whatsapp_tpl_task_comment', "New Comment on Task #{task_id} ({task_name})\nBy: {comment_by}\nComment: {comment}\nView: {task_link}\n- {company_name}");
+        add_option('whatsapp_notify_all_emails', '1');
+    }
+}
+
+function whatsapp_is_enabled($optionName)
+{
+    $val = get_option($optionName);
+    return $val === '1' || $val === '';
+}
+
+hooks()->add_action('app_init', 'whatsapp_ensure_runtime_options');
 hooks()->add_action('admin_init', 'whatsapp_module_init');
 hooks()->add_action('invoice_sent', 'whatsapp_hook_invoice_sent');
 hooks()->add_action('after_payment_added', 'whatsapp_hook_payment_added');
@@ -97,6 +117,7 @@ hooks()->add_action('ticket_created', 'whatsapp_hook_ticket_created');
 hooks()->add_action('after_ticket_reply_added', 'whatsapp_hook_ticket_reply');
 hooks()->add_action('lead_created', 'whatsapp_hook_lead_created');
 hooks()->add_action('after_add_task', 'whatsapp_hook_task_created');
+hooks()->add_action('task_assignee_added', 'whatsapp_hook_task_assignee_added');
 hooks()->add_action('task_comment_added', 'whatsapp_hook_task_comment_added');
 hooks()->add_filter('before_email_template_send', 'whatsapp_hook_before_email_send');
 
@@ -489,10 +510,88 @@ function whatsapp_hook_lead_created($leadId)
     ]);
 }
 
+function whatsapp_hook_task_assignee_added($payload)
+{
+    if (!whatsapp_is_enabled('whatsapp_notify_task_created_assignee')) {
+        return;
+    }
+
+    $client = whatsapp_client();
+    if (!$client->is_configured()) {
+        return;
+    }
+
+    $taskId     = $payload['task_id'] ?? 0;
+    $assignedId = $payload['staff_id'] ?? 0;
+    if (!$taskId || !$assignedId) {
+        return;
+    }
+
+    $CI = &get_instance();
+    $row = $CI->db->select('staffid')
+        ->where('id', $assignedId)
+        ->get(db_prefix() . 'task_assigned')
+        ->row();
+
+    $staffId = $row ? (int) $row->staffid : (int) $assignedId;
+    if (!$staffId) {
+        return;
+    }
+
+    $CI->load->model('tasks_model');
+    $CI->load->model('staff_model');
+    $task  = $CI->tasks_model->get($taskId);
+    $staff = $CI->staff_model->get($staffId);
+    if (!$task || !$staff || empty($staff->phonenumber)) {
+        return;
+    }
+
+    $formattedPhone = $client->format_phone($staff->phonenumber);
+    if ($formattedPhone === '') {
+        return;
+    }
+
+    if (!isset($GLOBALS['wa_task_notified_phones'][$task->id])) {
+        $GLOBALS['wa_task_notified_phones'][$task->id] = [];
+    }
+    if (in_array($formattedPhone, $GLOBALS['wa_task_notified_phones'][$task->id], true)) {
+        return;
+    }
+
+    $fullName  = trim(($staff->firstname ?? '') . ' ' . ($staff->lastname ?? ''));
+    $startDate = !empty($task->startdate) ? _d($task->startdate) : '-';
+    $dueDate   = !empty($task->duedate) ? _d($task->duedate) : '-';
+    $priority  = function_exists('task_priority') ? task_priority($task->priority) : $task->priority;
+    $taskLink  = admin_url('tasks/view/' . $task->id);
+    $company   = get_option('companyname');
+
+    $tpl = get_option('whatsapp_tpl_task_created_assignee');
+    if (trim((string) $tpl) === '') {
+        $tpl = "Hello {staff_name},\nA new task #{task_id} ({task_name}) has been assigned to you.\nStart: {start_date} | Due: {due_date}\nPriority: {priority}\nView: {task_link}\n- {company_name}";
+    }
+
+    $msg = whatsapp_render_template($tpl, [
+        'staff_name'   => $fullName ?: 'Team Member',
+        'task_id'      => $task->id,
+        'task_name'    => $task->name,
+        'start_date'   => $startDate,
+        'due_date'     => $dueDate,
+        'priority'     => $priority,
+        'task_link'    => $taskLink,
+        'company_name' => $company,
+    ]);
+
+    $client->send_text($staff->phonenumber, $msg, [
+        'rel_type' => 'task_assignee',
+        'rel_id'   => $task->id,
+    ]);
+    $GLOBALS['wa_task_notified_phones'][$task->id][] = $formattedPhone;
+}
+
 function whatsapp_hook_task_created($taskId)
 {
-    $notifyAssignee = get_option('whatsapp_notify_task_created_assignee') == '1';
-    $notifyAdmin    = get_option('whatsapp_notify_task_created_admin') == '1';
+    $notifyAssignee = whatsapp_is_enabled('whatsapp_notify_task_created_assignee');
+    $notifyAdmin    = whatsapp_is_enabled('whatsapp_notify_task_created_admin');
     if (!$notifyAssignee && !$notifyAdmin) {
         return;
     }
@@ -517,7 +616,10 @@ function whatsapp_hook_task_created($taskId)
     $company   = get_option('companyname');
 
     $assigneeNames = [];
-    $sentPhones    = [];
+    if (!isset($GLOBALS['wa_task_notified_phones'][$task->id])) {
+        $GLOBALS['wa_task_notified_phones'][$task->id] = [];
+    }
+    $sentPhones = &$GLOBALS['wa_task_notified_phones'][$task->id];
 
     // 1. Notify all Task Assignees
     if (!empty($task->assignees)) {
@@ -597,7 +699,7 @@ function whatsapp_hook_task_created($taskId)
 
 function whatsapp_hook_task_comment_added($payload)
 {
-    if (get_option('whatsapp_notify_task_comment') != '1') {
+    if (!whatsapp_is_enabled('whatsapp_notify_task_comment')) {
         return;
     }
 

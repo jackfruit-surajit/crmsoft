@@ -16,7 +16,7 @@ class Whatsapp extends AdminController
     {
         $table = db_prefix() . 'whatsapp_logs';
         $data['logs'] = $this->db->table_exists($table)
-            ? $this->db->order_by('id', 'DESC')->limit(100)->get($table)->result_array()
+            ? $this->db->order_by('id', 'DESC')->limit(1000)->get($table)->result_array()
             : [];
 
         $data['total_sent'] = $this->db->table_exists($table)
